@@ -1,0 +1,11 @@
+{
+  "dataset_version": "harborlight-grounded-v4",
+  "seed": 42,
+  "snapshot_date": "2026-12-08",
+  "policy_file": "configs/responses/company_policy.v1.json",
+  "contract_file": "configs/responses/context_contract.v1.json",
+  "output_dir": "data/responses/harborlight-grounded-v4",
+  "development_splits": ["train", "validation"],
+  "reference_method": "versioned deterministic task/state templates; original Bitext responses retained only as provenance",
+  "review_examples_per_intent": 3
+}

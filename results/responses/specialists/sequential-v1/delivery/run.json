@@ -1,0 +1,193 @@
+{
+  "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "configuration": {
+    "attention_implementation": "sdpa",
+    "aws": {
+      "instance_hourly_usd": null,
+      "instance_type": "g5.2xlarge",
+      "region": "us-east-1"
+    },
+    "checkpoint_selection": "minimum token-weighted assistant-only validation NLL",
+    "dataset_config": "configs/responses/data.v1.json",
+    "epochs": 3,
+    "evaluate_at_epoch_end": true,
+    "gradient_accumulation_steps": 16,
+    "gradient_checkpointing": true,
+    "initialization": "original_base_fresh_lora",
+    "intents": [
+      "delivery_options",
+      "delivery_period",
+      "track_order",
+      "change_shipping_address"
+    ],
+    "learning_rate": 0.0002,
+    "lora": {
+      "bias": "none",
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "max_grad_norm": 1.0,
+    "max_sequence_length": 1536,
+    "microbatch_size": 1,
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "partition": "delivery",
+    "pilot": {
+      "max_new_tokens": 160,
+      "optimizer_steps": 3,
+      "train_examples_per_intent": 2,
+      "validation_examples_per_intent": 1
+    },
+    "precision": "bfloat16",
+    "run_name": "harborlight-delivery-lora-v1",
+    "save_every_optimizer_steps": 100,
+    "seed": 42,
+    "tokenizer_cache": "models/tokenizers/qwen25-15b-989aa798",
+    "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.0
+  },
+  "cost_scope": "This session from model loading onward; excludes earlier provisioning/idle time and storage. Not an invoice.",
+  "data_audit": {
+    "configuration_sha256": "83e7305bd469ffc76922cdc05eaed6272eaa859664454255bcc56e2202b6c862",
+    "dataset_manifest_sha256": "81dee002fd978955a06bd80fbbbb8e0b46c171acd10cdfa07ed84ccd3e783cb6",
+    "max_sequence_length": 1536,
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prompt_version": "harborlight-grounded-chatml-v1",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "statistics": {
+      "train": {
+        "examples": 2712,
+        "max_total_tokens": 1121,
+        "mean_assistant_tokens": 58.652654867256636,
+        "p95_total_tokens": 1095.0,
+        "total_assistant_tokens": 159066,
+        "truncated_examples": 0
+      },
+      "validation": {
+        "examples": 338,
+        "max_total_tokens": 1114,
+        "mean_assistant_tokens": 57.23668639053255,
+        "p95_total_tokens": 1097.0,
+        "total_assistant_tokens": 19346,
+        "truncated_examples": 0
+      }
+    },
+    "test_accessed": false,
+    "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "ended_at_utc": "2026-12-10T05:35:42.632882+00:00",
+  "example_counts": {
+    "train": 2712,
+    "validation": 338
+  },
+  "example_ids_sha256": {
+    "train": "7fc23d95bb5e9c5b32af3ccf99fc38175b408827058578fed97ad8899570b9e4",
+    "validation": "8e90a6d6ed2a1e3f6cbc62a9b525e3d4795a918c48cb3a364f85f5e64177e800"
+  },
+  "fingerprint": "d374214a70a7ccf6d2bb975caec2deaa2d5aae746cffd2d2ec43dece7f7884a6",
+  "hardware": {
+    "aws": {
+      "instance_hourly_usd": null,
+      "instance_type": "g5.2xlarge",
+      "region": "us-east-1"
+    },
+    "cuda": "12.4",
+    "gpu": "NVIDIA A10G",
+    "gpu_memory_bytes": 23686938624,
+    "platform": "Linux-6.17.0-1017-aws-x86_64-with-glibc2.39",
+    "torch": "2.6.0+cu124",
+    "visible_gpus": 1
+  },
+  "hourly_rate_usd": null,
+  "initialization": {
+    "adapter": "fresh_lora",
+    "base_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "base_model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "initial_adapter": null,
+    "resume_checkpoint": null
+  },
+  "mode": "train",
+  "outputs_sha256": {
+    "best_adapter/adapter_model.safetensors": "4cce8e63a7768a64140b91b78a596777d31625d4c5c64f6bdb52a1eb3a0efe36",
+    "best_validation.json": "0ebaaeb4c11ea454336b7633faf07f4569b2750490f80ad02e3daa4c53039e78",
+    "final_adapter/adapter_model.safetensors": "4cce8e63a7768a64140b91b78a596777d31625d4c5c64f6bdb52a1eb3a0efe36",
+    "training_log.jsonl": "7f29ae86d1e2e22cfc217df055a8651a50c632f42d9709f0856e84f86668945e"
+  },
+  "packages": {
+    "accelerate": "1.6.0",
+    "numpy": "1.26.4",
+    "peft": "0.15.2",
+    "safetensors": "0.5.3",
+    "tokenizers": "0.21.1",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.51.3"
+  },
+  "peak_allocated_gpu_bytes": 4528817664,
+  "peak_reserved_gpu_bytes": 11240734720,
+  "progress": {
+    "best_validation_nll": 0.019321680777595194,
+    "epoch": 3,
+    "offset": 0,
+    "optimizer_step": 510,
+    "response_tokens_seen": 477198
+  },
+  "scope": "full frozen train/validation",
+  "session_active_instance_compute_estimate_usd": null,
+  "session_wall_seconds": 3592.576050830001,
+  "sessions": [
+    {
+      "active_instance_estimate_usd": null,
+      "ended_at_utc": "2026-12-10T05:35:42.632882+00:00",
+      "hourly_rate_usd": null,
+      "session_wall_seconds": 3592.576050830001,
+      "started_at_utc": "2026-12-10T04:35:49.879415+00:00",
+      "status": "complete"
+    }
+  ],
+  "source": {
+    "files": {
+      "configs/responses/company_policy.v1.json": "f44016df5c045937ee9ce100fbfcf6ecc4433dc2bb62351eb25314c02cf783d2",
+      "configs/responses/compute_cost.v1.json": "953a88a642cff14d4cbf4b01496433824402a914445f23e0cd3191d24f4b6b63",
+      "configs/responses/context_contract.v1.json": "838495f1d1bf9e42a0f79f3550c0842f6b0ce2a55b18665e1e913440642289a9",
+      "configs/responses/context_examples.v1.json": "427e5701d73d87ec650268daa221e211ebb0206aaae614d28794ea9f1f1a606c",
+      "configs/responses/data.v1.json": "1d1d74910767f0b76ee1f893291498c232b8ac0492fc7b23b424e31ceede5f68",
+      "configs/responses/delivery_lora.v1.json": "24806fc2faaf43eb5703ae86f824b4f7cb974ababc111c67efb459f6603193dd",
+      "configs/responses/escalation_lora.v1.json": "07fbb4b7ce5388775adb7414ef68e3784e62f7841151530d8115c3f650b147dd",
+      "configs/responses/generalist_lora.v1.json": "631e00da9bd565094547d349d8a80c08e8378aaa71b21cfa98f15fcc22111d44",
+      "configs/responses/orders_lora.v1.json": "36fc0578f605166696f9883a2d016f90e89d055fab9d3ca253dfd6ee2fb5e0ff",
+      "configs/responses/refunds_lora.v1.json": "1a4833201216548359b7a56f399490d57b61c96716263401cc9c7b8be54455c0",
+      "requirements-responses.txt": "07b3cb3f0169be59058f9e4fc16814ebf4aa871ef65d9a3de455eae6e9d51980",
+      "src/common.py": "fcba471b2facb4e06ef42f23e23335b63010938c2811b00d03509dff9557bb10",
+      "src/data_access.py": "53701d12cb987f0eb119765c7cccc0964f6cf7378568ad7821c98238182287ea",
+      "src/responses/__init__.py": "0cda530090d8af9ae05028d904d9329b9d0b542737a8f5bc79dfd6508bbbcf28",
+      "src/responses/bundle.py": "f90b5cc4419494f2d95d8e10d1fca01ad599603928ff9133a7587d8186cbb026",
+      "src/responses/data.py": "8f284e73d53e5f4f2d82f9f357bd0c465fe4f01cff45c0bdf5d3c32f2aa8eb79",
+      "src/responses/grounding.py": "019efdeaab25122c76164cbf991417204d5be1657d30d263e178d7066c63ef76",
+      "src/responses/prepare.py": "1ea92a99d24d071a4da514a0e2bcd845b77fea617ecba5893cc781ca750dbeaf",
+      "src/responses/prompting.py": "f4a6571f80f71a82ecdf8a17382a366beaba6a1f35f413259091926a2bc8b7b2",
+      "src/responses/specialists.py": "971f4436cad3003c2608daad0c92af1d5aa4c77e790957a90f4a19bc08aad75d",
+      "src/responses/tokenizer.py": "4a203cc3a788962824822d6cf8407113f996abe035dc59dc99a8337822adbddd",
+      "src/responses/train.py": "4600f55df23471245c65606e352a6fad0922383dee46bced3fd0a89cd6276137",
+      "src/responses/training.py": "f2f5996bc3204e18ca716f12f27c387f5d52e92de43b0b2295fbe36f621697d7"
+    },
+    "sha256": "c872a1a697ed34fd2347d9a5af4a5f9ee19f8d153106e7c28741c1472beb9b34"
+  },
+  "started_at_utc": "2026-12-10T04:35:49.879415+00:00",
+  "status": "complete",
+  "test_accessed": false,
+  "total_parameters": 1562179072,
+  "total_recorded_active_instance_estimate_usd": null,
+  "total_recorded_session_seconds": 3592.576050830001,
+  "trainable_parameters": 18464768
+}

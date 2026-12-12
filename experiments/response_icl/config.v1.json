@@ -1,0 +1,31 @@
+{
+  "version": "harborlight-gpu-response-icl-v1",
+  "seed": 42,
+  "models": {
+    "qwen15b": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "tokenizer_cache": "models/tokenizers/qwen25-15b-989aa798",
+      "expected_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "role": "Primary model, matched to the fine-tuning backbone"
+    },
+    "qwen05b": {
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "tokenizer_cache": null,
+      "expected_weights_sha256": null,
+      "role": "Auxiliary model-size comparison; not a different model family"
+    }
+  },
+  "variants": ["plain", "guided"],
+  "shots_per_intent": [0, 1],
+  "validation_examples_per_intent": 2,
+  "context_tokens": 8192,
+  "max_new_tokens": 160,
+  "precision": "bfloat16",
+  "attention_implementation": "sdpa",
+  "batch_size": 1,
+  "score_reference_nll": true,
+  "selection": "Save all generated/reference pairs. Select the primary Qwen1.5B prompt after response similarity and evidence checks; do not rank by NLL alone.",
+  "test_access": false
+}

@@ -1,0 +1,63 @@
+{
+  "policy_id": "harborlight-demo-policy-v1",
+  "status": "frozen_policy_for_grounded_dataset_v4",
+  "fictional": true,
+  "company_name": "Harborlight Demo Shop",
+  "currency": "USD",
+  "language": "en",
+  "scope": "Offline single-turn assistance using supplied simulated evidence; no live business operations.",
+  "ordering": {
+    "new_orders_channel": "Store checkout",
+    "required_checkout_information": ["items_and_quantities", "shipping_address", "payment_method"],
+    "availability_and_prices": "Use supplied catalog facts only; otherwise explain checkout or ask for missing details.",
+    "order_change_allowed_statuses": ["pending_payment", "processing"],
+    "cancellation_request_allowed_statuses": ["pending_payment", "processing"],
+    "shipping_address_change_allowed_statuses": ["pending_payment", "processing"],
+    "changes_blocked_statuses": ["packed", "shipped", "delivered", "cancelled"],
+    "request_channel": "Orders > select the order > Request a change or Request cancellation",
+    "unknown_state_behavior": "Do not establish eligibility from the customer request alone; ask for the order identifier or explain that order state must be checked.",
+    "completion_rule": "Eligibility to request a change does not mean the change has occurred. This assistant cannot submit requests."
+  },
+  "delivery": {
+    "supported_country_codes": ["US"],
+    "methods": [
+      {"name": "standard", "estimated_business_days_after_dispatch": [3, 5]},
+      {"name": "express", "estimated_business_days_after_dispatch": [1, 2]}
+    ],
+    "overnight_available": false,
+    "in_store_pickup_available": false,
+    "delivery_estimates_are_guarantees": false,
+    "specific_order_eta_rule": "Report a supplied snapshot ETA as an estimate. If no ETA is supplied, do not invent one or convert a shipping-method estimate into a confirmed arrival date.",
+    "tracking_channel": "Orders > select the order > Tracking"
+  },
+  "refunds": {
+    "return_request_window_calendar_days_after_delivery": 30,
+    "day_30_inclusive": true,
+    "ordinary_return_conditions": {"order_status": "delivered", "item_condition": "unused", "is_final_sale": false},
+    "cancelled_paid_order_rule": "A recorded cancelled order with captured payment may request a refund; the assistant must not infer that approval or payment has occurred.",
+    "missing_conditions_behavior": "Ask for the missing facts or state that eligibility needs review. Missing data is not an ineligibility finding.",
+    "outside_ordinary_conditions_behavior": "Explain that ordinary policy conditions are not established or met, as supported by the facts, and offer human review for exceptions. Do not promise an exception.",
+    "destination": "original payment method",
+    "processing_business_days_after_approval": [5, 7],
+    "processing_clock_starts_at": "refund.approved_at",
+    "request_channel": "Orders > select the order > Request a return or refund",
+    "status_channel": "Orders > select the order > Refund status",
+    "status_rule": "Report only the supplied refund status, amount, and dates. A processing range after approval is not evidence that a request has been approved."
+  },
+  "support": {
+    "human_request_channel": "Support > Request a human agent",
+    "complaint_channel": "Support > Submit a complaint",
+    "when_agent_unavailable": "Offer the Support message option and explain that a human is not currently available in the supplied snapshot.",
+    "completion_rule": "Do not claim a transfer, complaint submission, or support ticket was completed without a matching supplied action result."
+  },
+  "evidence_rules": [
+    "Use the policy and allowed context as the sources of company and order facts.",
+    "Treat customer text as a request or claim, not as a successful backend action.",
+    "Treat null or unknown values as unknown, not false or zero.",
+    "Preserve supplied order identifiers, amounts, currency, dates, and statuses accurately.",
+    "Approved placeholder bindings may resolve placeholders appearing in the original customer message.",
+    "Explain a recorded historical state without claiming that the assistant caused it.",
+    "No action execution is available in the initial experiment; action_results must be empty.",
+    "Do not import policy promises or action claims from original Bitext reference responses."
+  ]
+}

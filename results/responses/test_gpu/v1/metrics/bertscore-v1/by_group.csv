@@ -1,0 +1,13 @@
+system,group,examples,mean_f1
+qwen15b/guided_shots1,orders,227,0.8728200265489486
+qwen15b/guided_shots1,delivery,339,0.8789456425163247
+qwen15b/guided_shots1,refunds,256,0.8647766746580601
+qwen15b/guided_shots1,escalation,198,0.8791893488830991
+qwen15b/generalist,orders,227,0.9846454829896599
+qwen15b/generalist,delivery,339,0.9838301590410305
+qwen15b/generalist,refunds,256,0.976177142933011
+qwen15b/generalist,escalation,198,0.9808800395088967
+qwen15b/tfidf_specialists,orders,227,0.984194644484751
+qwen15b/tfidf_specialists,delivery,339,0.9820616992525647
+qwen15b/tfidf_specialists,refunds,256,0.9820127815473825
+qwen15b/tfidf_specialists,escalation,198,0.9820686602833295

@@ -1,0 +1,82 @@
+{
+  "assumed_hourly_rate": 1.212,
+  "currency": "USD",
+  "exclusions": [
+    "Idle instance time",
+    "Unrecorded setup, pilot and diagnostic work",
+    "EBS, snapshots, public IPv4, transfer, taxes and discounts",
+    "Generation-only estimates exclude loading, router, adapter switching and reference scoring"
+  ],
+  "formula": "recorded seconds / 3600 * hourly rate",
+  "generation": {
+    "generalist": {
+      "estimated_usd_for_test_generation": 1.0451716162707725,
+      "estimated_usd_per_1000_replies": 1.0246780551674242,
+      "examples": 1020,
+      "seconds": 3104.4701473389287,
+      "seconds_per_reply": 3.0435981836656163
+    },
+    "guided_shots1": {
+      "estimated_usd_for_test_generation": 0.6608957699310904,
+      "estimated_usd_per_1000_replies": 0.6479370293442063,
+      "examples": 1020,
+      "seconds": 1963.0567423695757,
+      "seconds_per_reply": 1.9245654336956624
+    },
+    "tfidf_specialists": {
+      "estimated_usd_for_test_generation": 1.0562634725883375,
+      "estimated_usd_per_1000_replies": 1.035552424106213,
+      "examples": 1020,
+      "seconds": 3137.4162552128837,
+      "seconds_per_reply": 3.0758982894243956
+    }
+  },
+  "instance": "g5.2xlarge",
+  "price_source": "https://aws.amazon.com/blogs/containers/delivering-video-content-with-fractional-gpus-in-containers-on-amazon-eks/",
+  "price_status": "Illustrative published AWS On-Demand rate; not a verified current/account-specific quote.",
+  "region": "us-east-1",
+  "smaller_host": "g5.xlarge has the same A10G/24 GB GPU; smaller-host performance and shared-base serving were not benchmarked.",
+  "sources_sha256": {
+    "reports/examples/problem3_training_summary.json": "7ce7636224cce000a1769942fb597529238b962a9e0d5682d1a5ae03816a34b8",
+    "results/responses/test_gpu/v1/qwen15b/generalist/summary.json": "a399c590d1354f1f9f6c7005ec7d847a85f8d5427973a7a7c05fb0620233d6a3",
+    "results/responses/test_gpu/v1/qwen15b/guided_shots1/summary.json": "74f358a682979d72eb25f5e2aa9497f65b23c9db81d856e74bac3c7639e32c9e",
+    "results/responses/test_gpu/v1/qwen15b/tfidf_specialists/summary.json": "34b522a7eba8974b4551ef4ceeb7bfe6ceafa6f87cca19a7302206691b097f37"
+  },
+  "storage": {
+    "monthly_formula": "100 * regional gp3 USD per GiB-month",
+    "note": "Provisioned EBS storage is billed while the instance is stopped; shared cost counted once.",
+    "provisioned_gib": 100
+  },
+  "training": {
+    "all_specialists": {
+      "estimated_usd": 3.6430880752922894,
+      "hours": 3.005848246940833,
+      "seconds": 10821.053688986998
+    },
+    "delivery": {
+      "estimated_usd": 1.2095006037794336,
+      "hours": 0.9979377918972224,
+      "seconds": 3592.576050830001
+    },
+    "escalation": {
+      "estimated_usd": 0.7001653176574647,
+      "hours": 0.5776941564830567,
+      "seconds": 2079.698963339004
+    },
+    "generalist": {
+      "estimated_usd": 3.6599964437341566,
+      "hours": 3.0197990459852777,
+      "seconds": 10871.276565547
+    },
+    "orders": {
+      "estimated_usd": 0.8146864143125748,
+      "hours": 0.6721835101588901,
+      "seconds": 2419.8606365720043
+    },
+    "refunds": {
+      "estimated_usd": 0.9187357395428163,
+      "hours": 0.7580327884016637,
+      "seconds": 2728.918038245989
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "empty_replies": 0,
+  "examples": 1020,
+  "generation_seconds": 3137.4162552128837,
+  "length_limited": 0,
+  "predictions_sha256": "9a9505a578298dccdcaf94a48d42c058114532b2ba400ca260a36601eab8e76e",
+  "reference_nll": 0.032963157072391766,
+  "reference_ppl": 1.0335124609150717,
+  "reference_tokens": 60364,
+  "status": "complete"
+}

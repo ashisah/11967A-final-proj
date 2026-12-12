@@ -1,0 +1,11 @@
+# Separate Python 3.11 environment; keep the completed router environment intact.
+numpy==1.26.4
+transformers==4.51.3
+peft==0.15.2
+accelerate==1.6.0
+huggingface-hub==0.30.2
+tokenizers==0.21.1
+safetensors==0.5.3
+certifi==2025.11.12
+# GPU setup installs torch==2.6.0 from the CUDA 12.4 index first.
+# Intel macOS supports the CPU verification environment with torch==2.2.2.

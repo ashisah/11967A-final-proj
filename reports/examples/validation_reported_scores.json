@@ -1,0 +1,25 @@
+{
+  "examples_per_system": 1019,
+  "scope": "full validation",
+  "source": "EC2 comparison table supplied by the user in this conversation; per-example validation score files not downloaded locally",
+  "systems": {
+    "qwen15b/generalist": {
+      "intent_macro_f1": 0.983066,
+      "mean_f1": 0.982952,
+      "mean_precision": 0.982334,
+      "mean_recall": 0.983674
+    },
+    "qwen15b/guided_shots1": {
+      "intent_macro_f1": 0.875024,
+      "mean_f1": 0.875296,
+      "mean_precision": 0.874498,
+      "mean_recall": 0.876411
+    },
+    "qwen15b/tfidf_specialists": {
+      "intent_macro_f1": 0.983476,
+      "mean_f1": 0.983497,
+      "mean_precision": 0.982671,
+      "mean_recall": 0.984427
+    }
+  }
+}

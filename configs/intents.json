@@ -1,0 +1,62 @@
+{
+  "place_order": {
+    "definition": "Requests to start or complete a new purchase.",
+    "exclude": "Changes to or cancellation of an existing purchase.",
+    "neighbor": "change_order"
+  },
+  "change_order": {
+    "definition": "Requests to edit an existing order, such as its items or quantity.",
+    "exclude": "Cancelling the entire order or changing only its shipping address.",
+    "neighbor": "change_shipping_address"
+  },
+  "cancel_order": {
+    "definition": "Requests to cancel an order or learn how to cancel it.",
+    "exclude": "Editing an order, asking about cancellation fees, or requesting a refund without cancellation.",
+    "neighbor": "change_order"
+  },
+  "delivery_options": {
+    "definition": "Questions about available delivery methods, coverage, or delivery choices.",
+    "exclude": "Delivery time estimates or the current status of a specific order.",
+    "neighbor": "delivery_period"
+  },
+  "delivery_period": {
+    "definition": "Questions about delivery duration or when an item or shipment will arrive, without an explicit order-tracking request.",
+    "exclude": "Order status/location requests and ETA lookups tied to an identified order; the source labels still have semantic overlap.",
+    "neighbor": "track_order"
+  },
+  "track_order": {
+    "definition": "Requests to check the current status, location, tracking information, or ETA of an identified existing order.",
+    "exclude": "General delivery duration questions without an order-status request; shipment need not already be confirmed.",
+    "neighbor": "delivery_period"
+  },
+  "change_shipping_address": {
+    "definition": "Requests to update an existing shipping address.",
+    "exclude": "Setting up a first shipping address or editing order items.",
+    "neighbor": "change_order"
+  },
+  "get_refund": {
+    "definition": "Requests to obtain a refund or learn how to request one.",
+    "exclude": "Checking an existing refund's progress or asking only about refund eligibility and rules.",
+    "neighbor": "check_refund_policy"
+  },
+  "track_refund": {
+    "definition": "Requests to check the status, progress, or arrival of a refund already requested.",
+    "exclude": "Starting a new refund request or asking about general refund rules.",
+    "neighbor": "get_refund"
+  },
+  "check_refund_policy": {
+    "definition": "Questions about refund eligibility, conditions, policy, allowed time windows, or general refund processing duration.",
+    "exclude": "Starting a particular refund or tracking its payment.",
+    "neighbor": "get_refund"
+  },
+  "complaint": {
+    "definition": "Requests to make, file, or communicate a complaint or express dissatisfaction.",
+    "exclude": "An explicit request for a human agent without a complaint-handling request.",
+    "neighbor": "contact_human_agent"
+  },
+  "contact_human_agent": {
+    "definition": "Requests to speak to or be transferred to a person, agent, operator, or assistant, treated as human-agent routing in the source labels.",
+    "exclude": "Generic customer-service contact details or filing a complaint without requesting a human.",
+    "neighbor": "complaint"
+  }
+}

@@ -1,0 +1,13 @@
+intent,train,validation,test,total,reviewed_training_rows
+cancel_order,347,43,43,433,97
+change_order,683,85,85,853,78
+change_shipping_address,769,96,96,961,51
+check_refund_policy,780,97,97,974,150
+complaint,797,100,100,997,65
+contact_human_agent,783,98,98,979,61
+delivery_options,524,65,66,655,38
+delivery_period,792,99,99,990,78
+get_refund,725,91,91,907,50
+place_order,794,99,99,992,30
+track_order,627,78,78,783,307
+track_refund,548,68,68,684,65

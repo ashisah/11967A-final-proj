@@ -1,0 +1,501 @@
+{
+  "configuration_search_performed": false,
+  "generated_response_results_pending": true,
+  "runs": [
+    {
+      "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "best_epoch": 3,
+      "best_nll": 0.019145332815436886,
+      "best_ppl": 1.019329779919752,
+      "best_update": 1533,
+      "configuration": {
+        "attention_implementation": "sdpa",
+        "aws": {
+          "instance_hourly_usd": null,
+          "instance_type": "g5.2xlarge",
+          "region": "us-east-1"
+        },
+        "checkpoint_selection": "minimum token-weighted assistant-only validation NLL",
+        "dataset_config": "configs/responses/data.v1.json",
+        "epochs": 3,
+        "evaluate_at_epoch_end": true,
+        "gradient_accumulation_steps": 16,
+        "gradient_checkpointing": true,
+        "learning_rate": 0.0002,
+        "lora": {
+          "bias": "none",
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "r": 16,
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ]
+        },
+        "max_grad_norm": 1.0,
+        "max_sequence_length": 1536,
+        "microbatch_size": 1,
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "partition": "generalist",
+        "pilot": {
+          "max_new_tokens": 160,
+          "optimizer_steps": 3,
+          "train_examples_per_intent": 2,
+          "validation_examples_per_intent": 1
+        },
+        "precision": "bfloat16",
+        "run_name": "harborlight-generalist-lora-v1",
+        "save_every_optimizer_steps": 100,
+        "seed": 42,
+        "tokenizer_cache": "models/tokenizers/qwen25-15b-989aa798",
+        "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "warmup_ratio": 0.03,
+        "weight_decay": 0.0
+      },
+      "group": "generalist",
+      "metadata_sha256": "93cadab985eb13259133c03586e37cab76eaf5b895479a91e347ceee25934706",
+      "minutes": 181.18794275911665,
+      "run_dir": "results/responses/generalist/20261209T033945611809Z",
+      "seconds": 10871.276565547,
+      "total_parameters": 1562179072,
+      "total_updates": 1533,
+      "train": 8169,
+      "trainable_parameters": 18464768,
+      "training_log_sha256": "5ef745778933ca50f292a4153b238001408ff739980f3e28e05edfb355ddf9ba",
+      "validation": 1019,
+      "validation_history": [
+        {
+          "event": "validation",
+          "examples": 1019,
+          "optimizer_step": 511,
+          "response_nll": 0.022811933614867955,
+          "response_ppl": 1.0230741156029033,
+          "response_tokens": 59661
+        },
+        {
+          "event": "validation",
+          "examples": 1019,
+          "optimizer_step": 1022,
+          "response_nll": 0.019440211969980383,
+          "response_ppl": 1.0196304033450683,
+          "response_tokens": 59661
+        },
+        {
+          "event": "validation",
+          "examples": 1019,
+          "optimizer_step": 1533,
+          "response_nll": 0.019145332815436886,
+          "response_ppl": 1.019329779919752,
+          "response_tokens": 59661
+        }
+      ]
+    },
+    {
+      "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "best_epoch": 3,
+      "best_nll": 0.019293636523447535,
+      "best_ppl": 1.0194809615159184,
+      "best_update": 342,
+      "configuration": {
+        "attention_implementation": "sdpa",
+        "aws": {
+          "instance_hourly_usd": null,
+          "instance_type": "g5.2xlarge",
+          "region": "us-east-1"
+        },
+        "checkpoint_selection": "minimum token-weighted assistant-only validation NLL",
+        "dataset_config": "configs/responses/data.v1.json",
+        "epochs": 3,
+        "evaluate_at_epoch_end": true,
+        "gradient_accumulation_steps": 16,
+        "gradient_checkpointing": true,
+        "initialization": "original_base_fresh_lora",
+        "intents": [
+          "place_order",
+          "change_order",
+          "cancel_order"
+        ],
+        "learning_rate": 0.0002,
+        "lora": {
+          "bias": "none",
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "r": 16,
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ]
+        },
+        "max_grad_norm": 1.0,
+        "max_sequence_length": 1536,
+        "microbatch_size": 1,
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "partition": "orders",
+        "pilot": {
+          "max_new_tokens": 160,
+          "optimizer_steps": 3,
+          "train_examples_per_intent": 2,
+          "validation_examples_per_intent": 1
+        },
+        "precision": "bfloat16",
+        "run_name": "harborlight-orders-lora-v1",
+        "save_every_optimizer_steps": 100,
+        "seed": 42,
+        "tokenizer_cache": "models/tokenizers/qwen25-15b-989aa798",
+        "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "warmup_ratio": 0.03,
+        "weight_decay": 0.0
+      },
+      "group": "orders",
+      "metadata_sha256": "30d36a2e7e6cec91597f0194619d2cb73946d63f67700489f2f8d30b8d389130",
+      "minutes": 40.33101060953341,
+      "run_dir": "results/responses/specialists/sequential-v1/orders",
+      "seconds": 2419.8606365720043,
+      "total_parameters": 1562179072,
+      "total_updates": 342,
+      "train": 1824,
+      "trainable_parameters": 18464768,
+      "training_log_sha256": "e0361612a82b60d70e077c8620af48830bcd672dafc514ad230cccd8a54fa729",
+      "validation": 227,
+      "validation_history": [
+        {
+          "event": "validation",
+          "examples": 227,
+          "optimizer_step": 114,
+          "response_nll": 0.020461455569807302,
+          "response_ppl": 1.0206722262556167,
+          "response_tokens": 13077
+        },
+        {
+          "event": "validation",
+          "examples": 227,
+          "optimizer_step": 228,
+          "response_nll": 0.020062653854497303,
+          "response_ppl": 1.0202652615755166,
+          "response_tokens": 13077
+        },
+        {
+          "event": "validation",
+          "examples": 227,
+          "optimizer_step": 342,
+          "response_nll": 0.019293636523447535,
+          "response_ppl": 1.0194809615159184,
+          "response_tokens": 13077
+        }
+      ]
+    },
+    {
+      "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "best_epoch": 3,
+      "best_nll": 0.019321680777595194,
+      "best_ppl": 1.0195095525000064,
+      "best_update": 510,
+      "configuration": {
+        "attention_implementation": "sdpa",
+        "aws": {
+          "instance_hourly_usd": null,
+          "instance_type": "g5.2xlarge",
+          "region": "us-east-1"
+        },
+        "checkpoint_selection": "minimum token-weighted assistant-only validation NLL",
+        "dataset_config": "configs/responses/data.v1.json",
+        "epochs": 3,
+        "evaluate_at_epoch_end": true,
+        "gradient_accumulation_steps": 16,
+        "gradient_checkpointing": true,
+        "initialization": "original_base_fresh_lora",
+        "intents": [
+          "delivery_options",
+          "delivery_period",
+          "track_order",
+          "change_shipping_address"
+        ],
+        "learning_rate": 0.0002,
+        "lora": {
+          "bias": "none",
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "r": 16,
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ]
+        },
+        "max_grad_norm": 1.0,
+        "max_sequence_length": 1536,
+        "microbatch_size": 1,
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "partition": "delivery",
+        "pilot": {
+          "max_new_tokens": 160,
+          "optimizer_steps": 3,
+          "train_examples_per_intent": 2,
+          "validation_examples_per_intent": 1
+        },
+        "precision": "bfloat16",
+        "run_name": "harborlight-delivery-lora-v1",
+        "save_every_optimizer_steps": 100,
+        "seed": 42,
+        "tokenizer_cache": "models/tokenizers/qwen25-15b-989aa798",
+        "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "warmup_ratio": 0.03,
+        "weight_decay": 0.0
+      },
+      "group": "delivery",
+      "metadata_sha256": "4f4fa9d1df70e42b7fbd8982b990ad2a79b52702163e8b15a5bca332ebefd466",
+      "minutes": 59.87626751383335,
+      "run_dir": "results/responses/specialists/sequential-v1/delivery",
+      "seconds": 3592.576050830001,
+      "total_parameters": 1562179072,
+      "total_updates": 510,
+      "train": 2712,
+      "trainable_parameters": 18464768,
+      "training_log_sha256": "7f29ae86d1e2e22cfc217df055a8651a50c632f42d9709f0856e84f86668945e",
+      "validation": 338,
+      "validation_history": [
+        {
+          "event": "validation",
+          "examples": 338,
+          "optimizer_step": 170,
+          "response_nll": 0.02177014794352012,
+          "response_ppl": 1.0220088466358606,
+          "response_tokens": 19346
+        },
+        {
+          "event": "validation",
+          "examples": 338,
+          "optimizer_step": 340,
+          "response_nll": 0.01945340331764363,
+          "response_ppl": 1.0196438537329209,
+          "response_tokens": 19346
+        },
+        {
+          "event": "validation",
+          "examples": 338,
+          "optimizer_step": 510,
+          "response_nll": 0.019321680777595194,
+          "response_ppl": 1.0195095525000064,
+          "response_tokens": 19346
+        }
+      ]
+    },
+    {
+      "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "best_epoch": 3,
+      "best_nll": 0.016767929903487667,
+      "best_ppl": 1.0169093006999617,
+      "best_update": 387,
+      "configuration": {
+        "attention_implementation": "sdpa",
+        "aws": {
+          "instance_hourly_usd": null,
+          "instance_type": "g5.2xlarge",
+          "region": "us-east-1"
+        },
+        "checkpoint_selection": "minimum token-weighted assistant-only validation NLL",
+        "dataset_config": "configs/responses/data.v1.json",
+        "epochs": 3,
+        "evaluate_at_epoch_end": true,
+        "gradient_accumulation_steps": 16,
+        "gradient_checkpointing": true,
+        "initialization": "original_base_fresh_lora",
+        "intents": [
+          "get_refund",
+          "track_refund",
+          "check_refund_policy"
+        ],
+        "learning_rate": 0.0002,
+        "lora": {
+          "bias": "none",
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "r": 16,
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ]
+        },
+        "max_grad_norm": 1.0,
+        "max_sequence_length": 1536,
+        "microbatch_size": 1,
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "partition": "refunds",
+        "pilot": {
+          "max_new_tokens": 160,
+          "optimizer_steps": 3,
+          "train_examples_per_intent": 2,
+          "validation_examples_per_intent": 1
+        },
+        "precision": "bfloat16",
+        "run_name": "harborlight-refunds-lora-v1",
+        "save_every_optimizer_steps": 100,
+        "seed": 42,
+        "tokenizer_cache": "models/tokenizers/qwen25-15b-989aa798",
+        "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "warmup_ratio": 0.03,
+        "weight_decay": 0.0
+      },
+      "group": "refunds",
+      "metadata_sha256": "5c85a8bad5109ec995c9f60bb3643b61ddb5be26380959e71a0f2a5abb96b6b1",
+      "minutes": 45.48196730409982,
+      "run_dir": "results/responses/specialists/sequential-v1/refunds",
+      "seconds": 2728.918038245989,
+      "total_parameters": 1562179072,
+      "total_updates": 387,
+      "train": 2053,
+      "trainable_parameters": 18464768,
+      "training_log_sha256": "094ac135f5944b280c666f7525df417c3612f35afbb01db347a40f5346d95d00",
+      "validation": 256,
+      "validation_history": [
+        {
+          "event": "validation",
+          "examples": 256,
+          "optimizer_step": 129,
+          "response_nll": 0.017958746777086653,
+          "response_ppl": 1.018120974751924,
+          "response_tokens": 17986
+        },
+        {
+          "event": "validation",
+          "examples": 256,
+          "optimizer_step": 258,
+          "response_nll": 0.017245299848210594,
+          "response_ppl": 1.0173948585227597,
+          "response_tokens": 17986
+        },
+        {
+          "event": "validation",
+          "examples": 256,
+          "optimizer_step": 387,
+          "response_nll": 0.016767929903487667,
+          "response_ppl": 1.0169093006999617,
+          "response_tokens": 17986
+        }
+      ]
+    },
+    {
+      "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "best_epoch": 2,
+      "best_nll": 0.023193005883121613,
+      "best_ppl": 1.0234640550695673,
+      "best_update": 198,
+      "configuration": {
+        "attention_implementation": "sdpa",
+        "aws": {
+          "instance_hourly_usd": null,
+          "instance_type": "g5.2xlarge",
+          "region": "us-east-1"
+        },
+        "checkpoint_selection": "minimum token-weighted assistant-only validation NLL",
+        "dataset_config": "configs/responses/data.v1.json",
+        "epochs": 3,
+        "evaluate_at_epoch_end": true,
+        "gradient_accumulation_steps": 16,
+        "gradient_checkpointing": true,
+        "initialization": "original_base_fresh_lora",
+        "intents": [
+          "complaint",
+          "contact_human_agent"
+        ],
+        "learning_rate": 0.0002,
+        "lora": {
+          "bias": "none",
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "r": 16,
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ]
+        },
+        "max_grad_norm": 1.0,
+        "max_sequence_length": 1536,
+        "microbatch_size": 1,
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "partition": "escalation",
+        "pilot": {
+          "max_new_tokens": 160,
+          "optimizer_steps": 3,
+          "train_examples_per_intent": 2,
+          "validation_examples_per_intent": 1
+        },
+        "precision": "bfloat16",
+        "run_name": "harborlight-escalation-lora-v1",
+        "save_every_optimizer_steps": 100,
+        "seed": 42,
+        "tokenizer_cache": "models/tokenizers/qwen25-15b-989aa798",
+        "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "warmup_ratio": 0.03,
+        "weight_decay": 0.0
+      },
+      "group": "escalation",
+      "metadata_sha256": "57b6069b64acec6a5233aa66071587a79cb6e1a31411d7ab3076c71882b22ed6",
+      "minutes": 34.6616493889834,
+      "run_dir": "results/responses/specialists/sequential-v1/escalation",
+      "seconds": 2079.698963339004,
+      "total_parameters": 1562179072,
+      "total_updates": 297,
+      "train": 1580,
+      "trainable_parameters": 18464768,
+      "training_log_sha256": "022e41dcda450978c406907d3555b8861e492841b77d2cc7568374d194a71308",
+      "validation": 198,
+      "validation_history": [
+        {
+          "event": "validation",
+          "examples": 198,
+          "optimizer_step": 99,
+          "response_nll": 0.02503448962469509,
+          "response_ppl": 1.0253504838679606,
+          "response_tokens": 9252
+        },
+        {
+          "event": "validation",
+          "examples": 198,
+          "optimizer_step": 198,
+          "response_nll": 0.023193005883121613,
+          "response_ppl": 1.0234640550695673,
+          "response_tokens": 9252
+        },
+        {
+          "event": "validation",
+          "examples": 198,
+          "optimizer_step": 297,
+          "response_nll": 0.023685314485998935,
+          "response_ppl": 1.023968039276315,
+          "response_tokens": 9252
+        }
+      ]
+    }
+  ],
+  "test_accessed": false
+}

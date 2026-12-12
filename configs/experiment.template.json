@@ -1,0 +1,21 @@
+{
+  "status": "template_not_run",
+  "seed": 42,
+  "evaluation_split": "validation",
+  "model": {"id": null, "revision": null, "quantization": null, "file_sha256": null},
+  "tokenizer": {"id": null, "revision": null, "source": null},
+  "dataset": {
+    "id": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+    "split_manifest": "data/splits/manifest.json"
+  },
+  "prompt_template": null,
+  "prompt_version": null,
+  "demonstration_selection": {"method": null, "source_split": "train", "example_ids": []},
+  "inference": {"backend": null, "mode": null, "context_tokens": null, "cpu_threads": null, "gpu_layers": 0},
+  "output_protocol": {"parser": "exact label after whitespace stripping", "recovery": "diagnostic only"},
+  "candidate_scoring": {"normalization": "sum", "include_answer_terminator": true, "calibrated": false},
+  "evaluation_scope": null,
+  "training_config": null,
+  "record_at_run_time": ["git_commit", "source_sha256", "split_manifest_sha256", "hardware", "package_versions", "started_at_utc", "runtime_seconds"]
+}

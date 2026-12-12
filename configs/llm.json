@@ -1,0 +1,23 @@
+{
+  "name": "qwen25_15b_q4_k_m",
+  "seed": 42,
+  "training_split": "train",
+  "evaluation_split": "validation",
+  "model": {
+    "base_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "size_bytes": 1117320736,
+    "quantization": "Q4_K_M",
+    "chat_format": "qwen2.5-chatml-v1"
+  },
+  "inference": {"context_tokens": 4096, "cpu_threads": 4, "batch_tokens": 256, "max_new_tokens": 16},
+  "prompt_format": "definitions",
+  "shots_per_class": 0,
+  "demonstration_selection": "balanced_random",
+  "mode": "generate",
+  "score_normalization": "sum",
+  "validation_examples_per_class": null
+}

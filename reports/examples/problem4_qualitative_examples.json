@@ -1,0 +1,378 @@
+{
+  "examples": [
+    {
+      "allowed_context": {
+        "action_results": [],
+        "catalog": null,
+        "order": {
+          "currency": "USD",
+          "delivered_at": null,
+          "destination_country": "US",
+          "estimated_delivery_date": null,
+          "is_final_sale": false,
+          "item_condition": null,
+          "order_id": "HL-64442234",
+          "payment_captured": true,
+          "shipping_method": "express",
+          "status": "processing",
+          "total_amount": 236.09
+        },
+        "order_lookup": "found",
+        "placeholder_bindings": {},
+        "policy_id": "harborlight-demo-policy-v1",
+        "refund": {
+          "amount": null,
+          "approved_at": null,
+          "currency": null,
+          "paid_at": null,
+          "status": "unknown"
+        },
+        "snapshot_as_of": "2026-12-08",
+        "support": {
+          "human_agent_available": true
+        }
+      },
+      "example_id": "bitext-02356",
+      "gold_intent": "change_shipping_address",
+      "instruction": "i have a problem with an adress update",
+      "reference_response": "The supplied record shows order HL-64442234 is processing. Our policy allows you to request a shipping-address change before packing. Go to Orders, select HL-64442234, and choose Request a change. Provide the corrected shipping address in that request. This reply does not perform or submit a change.",
+      "responses": {
+        "qwen15b/generalist": {
+          "bertscore_f1": 0.9855846762657166,
+          "raw_response": "I can explain the next step. The supplied record shows order HL-64442234 is processing. Our policy allows you to request a shipping-address change before packing. Go to Orders, select HL-64442234, and choose Request a change. Provide the corrected shipping address in that request. This reply does not perform or submit a change."
+        },
+        "qwen15b/guided_shots1": {
+          "bertscore_f1": 0.8616905212402344,
+          "raw_response": "I understand you're experiencing issues with updating your shipping address. Here’s what we know:\n\n- Your order ID is HL-64442234.\n- The order is currently in the \"processing\" status.\n\nTo proceed, please provide us with your updated shipping address so we can continue with the order. Once we receive the updated address, we will ship your order accordingly. If you need further assistance, feel free to reach out to our support team."
+        },
+        "qwen15b/tfidf_specialists": {
+          "bertscore_f1": 0.860607922077179,
+          "raw_response": "I can explain the next step. I'm sorry you have a concern. You can submit it through Support > Submit a complaint. Include a description of the issue and the relevant order number if you have one, so a person can review it. This reply does not submit the complaint."
+        }
+      },
+      "routing": {
+        "example_id": "bitext-02356",
+        "max_probability": 0.30894032181982833,
+        "predicted_intent": "contact_human_agent",
+        "probability_note": "Not calibrated; no confidence threshold or fallback selected",
+        "router_scores": {
+          "cancel_order": 0.0498632438282157,
+          "change_order": 0.07360176944797202,
+          "change_shipping_address": 0.27322585899889856,
+          "check_refund_policy": 0.030865865362664446,
+          "complaint": 0.04796793802163104,
+          "contact_human_agent": 0.30894032181982833,
+          "delivery_options": 0.03852478316327994,
+          "delivery_period": 0.022741946035621855,
+          "get_refund": 0.04702268174394094,
+          "place_order": 0.06775306268383698,
+          "track_order": 0.008299828707388822,
+          "track_refund": 0.03119270018672129
+        },
+        "router_seconds": 0.0011561860155779868,
+        "selected_specialist": "escalation"
+      }
+    },
+    {
+      "allowed_context": {
+        "action_results": [],
+        "catalog": null,
+        "order": {
+          "currency": "USD",
+          "delivered_at": "2026-12-07",
+          "destination_country": "US",
+          "estimated_delivery_date": null,
+          "is_final_sale": true,
+          "item_condition": "unused",
+          "order_id": "HL-82070769",
+          "payment_captured": true,
+          "shipping_method": "express",
+          "status": "delivered",
+          "total_amount": 189.52
+        },
+        "order_lookup": "found",
+        "placeholder_bindings": {
+          "Order Number": "HL-82070769"
+        },
+        "policy_id": "harborlight-demo-policy-v1",
+        "refund": {
+          "amount": 189.52,
+          "approved_at": null,
+          "currency": "USD",
+          "paid_at": null,
+          "status": "requested"
+        },
+        "snapshot_as_of": "2026-12-08",
+        "support": {
+          "human_agent_available": null
+        }
+      },
+      "example_id": "bitext-25117",
+      "gold_intent": "track_order",
+      "instruction": "when will purchase {{Order Number}} arrive",
+      "reference_response": "Here is what the available information supports. The supplied snapshot shows order HL-82070769 is delivered. The recorded delivery date is 2026-12-07. If that disagrees with what you received, ask Support to review it.",
+      "responses": {
+        "qwen15b/generalist": {
+          "bertscore_f1": 0.9798755049705505,
+          "raw_response": "The supplied snapshot shows order HL-82070769 is delivered. The recorded delivery date is 2026-12-07. If that disagrees with what you received, ask Support to review it."
+        },
+        "qwen15b/guided_shots1": {
+          "bertscore_f1": 0.8691726326942444,
+          "raw_response": "The provided snapshot indicates that the order with Order ID HL-82070769 is currently delivered and has been for 7 days. Based on the policy, we cannot provide an exact delivery date but can report that the estimated delivery time is between 1 and 2 business days. For more accurate information, please check the tracking link under Orders > select the order > Tracking."
+        },
+        "qwen15b/tfidf_specialists": {
+          "bertscore_f1": 0.8954613208770752,
+          "raw_response": "Here is what the available information supports. The supplied record shows order HL-82070769 is delivered. Our policy no longer permits an item or quantity change at this stage. Contact Support for review. If the order is delivered, ordinary returns require an unused, non-final-sale item and a request within the return window. This reply does not perform or submit a change."
+        }
+      },
+      "routing": {
+        "example_id": "bitext-25117",
+        "max_probability": 0.28288737857384855,
+        "predicted_intent": "change_order",
+        "probability_note": "Not calibrated; no confidence threshold or fallback selected",
+        "router_scores": {
+          "cancel_order": 0.19415738339601643,
+          "change_order": 0.28288737857384855,
+          "change_shipping_address": 0.0016372781094342117,
+          "check_refund_policy": 0.001437007567319246,
+          "complaint": 0.0017162109165799338,
+          "contact_human_agent": 0.0016516175571856116,
+          "delivery_options": 0.0015370463944324947,
+          "delivery_period": 0.24679640269948935,
+          "get_refund": 0.002366131908451036,
+          "place_order": 0.0021752462095402324,
+          "track_order": 0.26293541681967675,
+          "track_refund": 0.0007028798480261799
+        },
+        "router_seconds": 0.0011056159855797887,
+        "selected_specialist": "orders"
+      }
+    },
+    {
+      "allowed_context": {
+        "action_results": [],
+        "catalog": null,
+        "order": {
+          "currency": "USD",
+          "delivered_at": "2026-12-08",
+          "destination_country": "US",
+          "estimated_delivery_date": null,
+          "is_final_sale": false,
+          "item_condition": "unused",
+          "order_id": "HL-49604993",
+          "payment_captured": true,
+          "shipping_method": "express",
+          "status": "delivered",
+          "total_amount": 63.45
+        },
+        "order_lookup": "found",
+        "placeholder_bindings": {},
+        "policy_id": "harborlight-demo-policy-v1",
+        "refund": {
+          "amount": null,
+          "approved_at": null,
+          "currency": null,
+          "paid_at": null,
+          "status": "none"
+        },
+        "snapshot_as_of": "2026-12-08",
+        "support": {
+          "human_agent_available": true
+        }
+      },
+      "example_id": "bitext-16362",
+      "gold_intent": "get_refund",
+      "instruction": "help me receive a reimbursement of money",
+      "reference_response": "Here is what the available information supports. Order HL-49604993 was delivered on 2026-12-08; the supplied record says the item is unused and not final sale. It meets the ordinary conditions to request a return within 30 calendar days after delivery. The request channel is Orders > select the order > Request a return or refund. Eligibility or a request is not evidence of approval or payment; this reply does not issue a refund.",
+      "responses": {
+        "qwen15b/generalist": {
+          "bertscore_f1": 0.9204004406929016,
+          "raw_response": "The supplied delivery date 2026-12-08 is outside the ordinary 30-calendar-day return window. Ask Support to review whether an exception applies; no exception is established here. The request channel is Orders > select the order > Request a return or refund. Eligibility or a request is not evidence of approval or payment; this reply does not issue a refund."
+        },
+        "qwen15b/guided_shots1": {
+          "bertscore_f1": 0.8616712093353271,
+          "raw_response": "The provided order ID is HL-49604993, which is marked as \"delivered\". There is no indication of a pending payment or other circumstances that would allow for a refund. To proceed with a refund, please contact our Support team directly. They will guide you through the process based on the available records and policies."
+        },
+        "qwen15b/tfidf_specialists": {
+          "bertscore_f1": 0.9999999403953552,
+          "raw_response": "Here is what the available information supports. Order HL-49604993 was delivered on 2026-12-08; the supplied record says the item is unused and not final sale. It meets the ordinary conditions to request a return within 30 calendar days after delivery. The request channel is Orders > select the order > Request a return or refund. Eligibility or a request is not evidence of approval or payment; this reply does not issue a refund."
+        }
+      },
+      "routing": {
+        "example_id": "bitext-16362",
+        "max_probability": 0.941346393404441,
+        "predicted_intent": "get_refund",
+        "probability_note": "Not calibrated; no confidence threshold or fallback selected",
+        "router_scores": {
+          "cancel_order": 0.002520372369764866,
+          "change_order": 0.005180331050215229,
+          "change_shipping_address": 0.003921051271830603,
+          "check_refund_policy": 0.00902646946250195,
+          "complaint": 0.004697951249052027,
+          "contact_human_agent": 0.005123149131651844,
+          "delivery_options": 0.0032722017026144573,
+          "delivery_period": 0.002890813912298166,
+          "get_refund": 0.941346393404441,
+          "place_order": 0.006612040513855592,
+          "track_order": 0.0029732091072937864,
+          "track_refund": 0.012436016824480348
+        },
+        "router_seconds": 0.0011268259841017425,
+        "selected_specialist": "refunds"
+      }
+    },
+    {
+      "allowed_context": {
+        "action_results": [],
+        "catalog": null,
+        "order": {
+          "currency": "USD",
+          "delivered_at": "2026-12-08",
+          "destination_country": "US",
+          "estimated_delivery_date": null,
+          "is_final_sale": false,
+          "item_condition": "unused",
+          "order_id": "HL-55690028",
+          "payment_captured": true,
+          "shipping_method": "express",
+          "status": "delivered",
+          "total_amount": 45.66
+        },
+        "order_lookup": "found",
+        "placeholder_bindings": {},
+        "policy_id": "harborlight-demo-policy-v1",
+        "refund": {
+          "amount": 45.66,
+          "approved_at": null,
+          "currency": "USD",
+          "paid_at": null,
+          "status": "requested"
+        },
+        "snapshot_as_of": "2026-12-08",
+        "support": {
+          "human_agent_available": true
+        }
+      },
+      "example_id": "bitext-16827",
+      "gold_intent": "get_refund",
+      "instruction": "I don't know what I have to do to demand my money back",
+      "reference_response": "Here is what the available information supports. The supplied record shows the refund for order HL-55690028 is requested. The recorded amount is USD 45.66. Approval and payment are not established by this record.",
+      "responses": {
+        "qwen15b/generalist": {
+          "bertscore_f1": 1.0,
+          "raw_response": "Here is what the available information supports. The supplied record shows the refund for order HL-55690028 is requested. The recorded amount is USD 45.66. Approval and payment are not established by this record."
+        },
+        "qwen15b/guided_shots1": {
+          "bertscore_f1": 0.9000044465065002,
+          "raw_response": "Here is what the available information supports. The order HL-55690028 is delivered and paid for. To request a refund, go to Orders > select the order > Request a return or refund. Ask Support for assistance if needed. This reply does not initiate a refund."
+        },
+        "qwen15b/tfidf_specialists": {
+          "bertscore_f1": 0.8702888488769531,
+          "raw_response": "Here is what the available information supports. The supplied delivery date 2026-12-08 is outside the ordinary 30-calendar-day return window. Ask Support to review whether an exception applies; no exception is established here. The request channel is Orders > select the order > Request a return or refund. Eligibility or a request is not evidence of approval or payment; this reply does not issue a refund."
+        }
+      },
+      "routing": {
+        "example_id": "bitext-16827",
+        "max_probability": 0.8733164868519513,
+        "predicted_intent": "get_refund",
+        "probability_note": "Not calibrated; no confidence threshold or fallback selected",
+        "router_scores": {
+          "cancel_order": 0.0040915266850053995,
+          "change_order": 0.003607479715521028,
+          "change_shipping_address": 0.012327758247025507,
+          "check_refund_policy": 0.02466628495720809,
+          "complaint": 0.012016916493112983,
+          "contact_human_agent": 0.01903193265461612,
+          "delivery_options": 0.00924700697249516,
+          "delivery_period": 0.006464720023558457,
+          "get_refund": 0.8733164868519513,
+          "place_order": 0.02334535339412075,
+          "track_order": 0.0035013870835448884,
+          "track_refund": 0.008383146921840445
+        },
+        "router_seconds": 0.0011535570083651692,
+        "selected_specialist": "refunds"
+      }
+    },
+    {
+      "allowed_context": {
+        "action_results": [],
+        "catalog": null,
+        "order": {
+          "currency": "USD",
+          "delivered_at": null,
+          "destination_country": "US",
+          "estimated_delivery_date": null,
+          "is_final_sale": false,
+          "item_condition": null,
+          "order_id": "HL-03588128",
+          "payment_captured": null,
+          "shipping_method": "express",
+          "status": "unknown",
+          "total_amount": 142.23
+        },
+        "order_lookup": "found",
+        "placeholder_bindings": {},
+        "policy_id": "harborlight-demo-policy-v1",
+        "refund": {
+          "amount": null,
+          "approved_at": null,
+          "currency": null,
+          "paid_at": null,
+          "status": "unknown"
+        },
+        "snapshot_as_of": "2026-12-08",
+        "support": {
+          "human_agent_available": false
+        }
+      },
+      "example_id": "bitext-13305",
+      "gold_intent": "delivery_period",
+      "instruction": "wanna see how long it usually takex for my parcel to arrive",
+      "reference_response": "I can explain the next step. The supplied snapshot shows order HL-03588128 is unknown. No current arrival estimate is supplied. Please check Tracking under Orders or ask Support; I cannot establish an exact arrival date from these details. For express shipping, the general policy estimate is 1–2 business days after dispatch, rather than a confirmed date for this order.",
+      "responses": {
+        "qwen15b/generalist": {
+          "bertscore_f1": 1.0,
+          "raw_response": "I can explain the next step. The supplied snapshot shows order HL-03588128 is unknown. No current arrival estimate is supplied. Please check Tracking under Orders or ask Support; I cannot establish an exact arrival date from these details. For express shipping, the general policy estimate is 1–2 business days after dispatch, rather than a confirmed date for this order."
+        },
+        "qwen15b/guided_shots1": {
+          "bertscore_f1": 0.8825646042823792,
+          "raw_response": "Based on the provided evidence, the order HL-03588128 is currently unknown and pending payment. There is no tracking information or estimated delivery date available. Without more specific details about the order, such as the destination country or expected delivery time, we cannot provide accurate information regarding the typical delivery times. It would be best to contact Customer Service directly for assistance with tracking and potential delays."
+        },
+        "qwen15b/tfidf_specialists": {
+          "bertscore_f1": 0.9067339897155762,
+          "raw_response": "Here is what the available information supports. Our general shipping estimates are standard: 3–5 business days after dispatch; express: 1–2 business days after dispatch. These do not establish a particular order's arrival date. The supplied record shows order HL-03588128 is unknown. Its operational state needs to be checked before an exact arrival estimate can be given. Please check Orders or ask Support. For your requested general information, these are estimates, not delivery guarantees."
+        }
+      },
+      "routing": {
+        "example_id": "bitext-13305",
+        "max_probability": 0.8542291020067966,
+        "predicted_intent": "delivery_period",
+        "probability_note": "Not calibrated; no confidence threshold or fallback selected",
+        "router_scores": {
+          "cancel_order": 0.004916011703409789,
+          "change_order": 0.0067808302849197526,
+          "change_shipping_address": 0.012787871626248885,
+          "check_refund_policy": 0.051345676370652724,
+          "complaint": 0.008168346933155145,
+          "contact_human_agent": 0.009347185965546035,
+          "delivery_options": 0.009529147307117259,
+          "delivery_period": 0.8542291020067966,
+          "get_refund": 0.016878487298336912,
+          "place_order": 0.00875116261504933,
+          "track_order": 0.005890239142255864,
+          "track_refund": 0.01137593874651175
+        },
+        "router_seconds": 0.0011425460106693208,
+        "selected_specialist": "delivery"
+      }
+    }
+  ],
+  "scope": "author inspection of illustrative saved test outputs; not a blinded human study",
+  "selection": "routing-error cases plus examples with large differences between generalist and specialist scores; not a random or representative error sample",
+  "source_predictions_sha256": {
+    "qwen15b/generalist": "365b73a0d8f18cb11796e419a3071839b7f7cd245c0dc5e001a817b38785519f",
+    "qwen15b/guided_shots1": "09d9b4a3700fd83ed6c60ea6f8fe862653a2004035b108bb985c38c5b282e648",
+    "qwen15b/tfidf_specialists": "9a9505a578298dccdcaf94a48d42c058114532b2ba400ca260a36601eab8e76e"
+  }
+}

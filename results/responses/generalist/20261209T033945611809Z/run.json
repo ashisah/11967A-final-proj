@@ -1,0 +1,170 @@
+{
+  "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "configuration": {
+    "attention_implementation": "sdpa",
+    "aws": {
+      "instance_hourly_usd": null,
+      "instance_type": "g5.2xlarge",
+      "region": "us-east-1"
+    },
+    "checkpoint_selection": "minimum token-weighted assistant-only validation NLL",
+    "dataset_config": "configs/responses/data.v1.json",
+    "epochs": 3,
+    "evaluate_at_epoch_end": true,
+    "gradient_accumulation_steps": 16,
+    "gradient_checkpointing": true,
+    "learning_rate": 0.0002,
+    "lora": {
+      "bias": "none",
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "max_grad_norm": 1.0,
+    "max_sequence_length": 1536,
+    "microbatch_size": 1,
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "partition": "generalist",
+    "pilot": {
+      "max_new_tokens": 160,
+      "optimizer_steps": 3,
+      "train_examples_per_intent": 2,
+      "validation_examples_per_intent": 1
+    },
+    "precision": "bfloat16",
+    "run_name": "harborlight-generalist-lora-v1",
+    "save_every_optimizer_steps": 100,
+    "seed": 42,
+    "tokenizer_cache": "models/tokenizers/qwen25-15b-989aa798",
+    "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.0
+  },
+  "cost_scope": "This session from model loading onward; excludes earlier provisioning/idle time and storage. Not an invoice.",
+  "data_audit": {
+    "configuration_sha256": "fe5b3ca71d673dc75d9fa449122d3f3230822d8c0a24d1e09ea3889db00b12e1",
+    "dataset_manifest_sha256": "81dee002fd978955a06bd80fbbbb8e0b46c171acd10cdfa07ed84ccd3e783cb6",
+    "max_sequence_length": 1536,
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prompt_version": "harborlight-grounded-chatml-v1",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "statistics": {
+      "train": {
+        "examples": 8169,
+        "max_total_tokens": 1141,
+        "mean_assistant_tokens": 58.95776716856408,
+        "p95_total_tokens": 1108.0,
+        "total_assistant_tokens": 481626,
+        "truncated_examples": 0
+      },
+      "validation": {
+        "examples": 1019,
+        "max_total_tokens": 1143,
+        "mean_assistant_tokens": 58.54857703631011,
+        "p95_total_tokens": 1109.1,
+        "total_assistant_tokens": 59661,
+        "truncated_examples": 0
+      }
+    },
+    "test_accessed": false,
+    "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "ended_at_utc": "2026-12-09T06:40:57.074396+00:00",
+  "example_counts": {
+    "train": 8169,
+    "validation": 1019
+  },
+  "fingerprint": "6f0b5fb088b59e2ca3092b005267a5c27f64a96870beeba37f1b8a494269d977",
+  "hardware": {
+    "aws": {
+      "instance_hourly_usd": null,
+      "instance_type": "g5.2xlarge",
+      "region": "us-east-1"
+    },
+    "cuda": "12.4",
+    "gpu": "NVIDIA A10G",
+    "gpu_memory_bytes": 23686938624,
+    "platform": "Linux-6.17.0-1017-aws-x86_64-with-glibc2.39",
+    "torch": "2.6.0+cu124",
+    "visible_gpus": 1
+  },
+  "hourly_rate_usd": null,
+  "mode": "train",
+  "outputs_sha256": {
+    "best_adapter/adapter_model.safetensors": "1e1ad7280a09d8d417460d90092adb2dd81d44c8be816df0333b267ed3270529",
+    "best_validation.json": "311e129dfdae4483119bc2cef43965bb95b1a81d52fd6c9e064194baf0cd688f",
+    "final_adapter/adapter_model.safetensors": "1e1ad7280a09d8d417460d90092adb2dd81d44c8be816df0333b267ed3270529",
+    "training_log.jsonl": "5ef745778933ca50f292a4153b238001408ff739980f3e28e05edfb355ddf9ba"
+  },
+  "packages": {
+    "accelerate": "1.6.0",
+    "numpy": "1.26.4",
+    "peft": "0.15.2",
+    "safetensors": "0.5.3",
+    "tokenizers": "0.21.1",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.51.3"
+  },
+  "peak_allocated_gpu_bytes": 4547123712,
+  "peak_reserved_gpu_bytes": 10900996096,
+  "progress": {
+    "best_validation_nll": 0.019145332815436886,
+    "epoch": 3,
+    "offset": 0,
+    "optimizer_step": 1533,
+    "response_tokens_seen": 1444878
+  },
+  "scope": "full frozen train/validation",
+  "session_active_instance_compute_estimate_usd": null,
+  "session_wall_seconds": 10871.276565547,
+  "sessions": [
+    {
+      "active_instance_estimate_usd": null,
+      "ended_at_utc": "2026-12-09T06:40:57.074396+00:00",
+      "hourly_rate_usd": null,
+      "session_wall_seconds": 10871.276565547,
+      "started_at_utc": "2026-12-09T03:39:45.620792+00:00",
+      "status": "complete"
+    }
+  ],
+  "source": {
+    "files": {
+      "configs/responses/company_policy.v1.json": "f44016df5c045937ee9ce100fbfcf6ecc4433dc2bb62351eb25314c02cf783d2",
+      "configs/responses/compute_cost.v1.json": "953a88a642cff14d4cbf4b01496433824402a914445f23e0cd3191d24f4b6b63",
+      "configs/responses/context_contract.v1.json": "838495f1d1bf9e42a0f79f3550c0842f6b0ce2a55b18665e1e913440642289a9",
+      "configs/responses/context_examples.v1.json": "427e5701d73d87ec650268daa221e211ebb0206aaae614d28794ea9f1f1a606c",
+      "configs/responses/data.v1.json": "1d1d74910767f0b76ee1f893291498c232b8ac0492fc7b23b424e31ceede5f68",
+      "configs/responses/generalist_lora.v1.json": "631e00da9bd565094547d349d8a80c08e8378aaa71b21cfa98f15fcc22111d44",
+      "requirements-responses.txt": "07b3cb3f0169be59058f9e4fc16814ebf4aa871ef65d9a3de455eae6e9d51980",
+      "src/common.py": "fcba471b2facb4e06ef42f23e23335b63010938c2811b00d03509dff9557bb10",
+      "src/data_access.py": "53701d12cb987f0eb119765c7cccc0964f6cf7378568ad7821c98238182287ea",
+      "src/responses/__init__.py": "0cda530090d8af9ae05028d904d9329b9d0b542737a8f5bc79dfd6508bbbcf28",
+      "src/responses/bundle.py": "8bb128bbafe6329d99cf2ce51833f54806214f0211e6d5912aaca47559e7a4e4",
+      "src/responses/data.py": "8f284e73d53e5f4f2d82f9f357bd0c465fe4f01cff45c0bdf5d3c32f2aa8eb79",
+      "src/responses/grounding.py": "019efdeaab25122c76164cbf991417204d5be1657d30d263e178d7066c63ef76",
+      "src/responses/prepare.py": "1ea92a99d24d071a4da514a0e2bcd845b77fea617ecba5893cc781ca750dbeaf",
+      "src/responses/prompting.py": "f4a6571f80f71a82ecdf8a17382a366beaba6a1f35f413259091926a2bc8b7b2",
+      "src/responses/tokenizer.py": "4a203cc3a788962824822d6cf8407113f996abe035dc59dc99a8337822adbddd",
+      "src/responses/train.py": "bedb1c3e5bd2c3a263eedf3025eddc377054ad6268cdd626bb390cdcb53b71ff",
+      "src/responses/training.py": "f2f5996bc3204e18ca716f12f27c387f5d52e92de43b0b2295fbe36f621697d7"
+    },
+    "sha256": "ef65f42dc892709c80151f5b404a69895f333cc57a056c213ece02b3d2f66425"
+  },
+  "started_at_utc": "2026-12-09T03:39:45.620792+00:00",
+  "status": "complete",
+  "test_accessed": false,
+  "total_parameters": 1562179072,
+  "total_recorded_active_instance_estimate_usd": null,
+  "total_recorded_session_seconds": 10871.276565547,
+  "trainable_parameters": 18464768
+}

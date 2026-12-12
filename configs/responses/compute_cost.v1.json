@@ -1,0 +1,92 @@
+{
+  "status": "planning_assumptions_no_gpu_benchmark_or_account_quota_check_completed",
+  "provider": "AWS EC2",
+  "region_candidates": ["us-east-1", "us-east-2"],
+  "selected_region": "us-east-1",
+  "generalist_instance_user_report": {"instance_type": "g5.2xlarge", "state": "stopped", "region": "us-east-1", "connection": "not_yet_provided"},
+  "purchase_option": "linux_on_demand_working_recommendation",
+  "backbone_working_recommendation": "Qwen/Qwen2.5-1.5B-Instruct",
+  "training_checkpoint_revision": null,
+  "training_tokenizer_revision": null,
+  "parallelism": {
+    "specialist_jobs": 4,
+    "gpu_devices_per_job": 1,
+    "mode": "independent processes, datasets, adapters, optimizer/RNG/checkpoint states",
+    "generalist_job": "Fifth independent run, scheduled before/after specialists or when a GPU is released.",
+    "single_gpu_memory_fit": "Plausible for 1.5B LoRA on A10G, pending measured training pilot; no guarantee.",
+    "distributed_data_parallel": false
+  },
+  "allocation_options": [
+    {"name": "lower_vcpu_option", "instance_type": "g5.xlarge", "instance_count": 4, "gpus_per_instance": 1, "vcpu_per_instance": 4, "host_ram_gib_per_instance": 16, "required_vcpus_for_new_workload": 16},
+    {"name": "preferred_host_memory_option", "instance_type": "g5.2xlarge", "instance_count": 4, "gpus_per_instance": 1, "vcpu_per_instance": 8, "host_ram_gib_per_instance": 32, "required_vcpus_for_new_workload": 32},
+    {"name": "single_four_gpu_host_option", "instance_type": "g5.12xlarge", "instance_count": 1, "gpus_per_instance": 4, "vcpu_per_instance": 48, "host_ram_gib_per_instance": 192, "required_vcpus_for_new_workload": 48}
+  ],
+  "quota": {
+    "name": "Running On-Demand G and VT instances",
+    "unit": "vCPUs",
+    "regional": true,
+    "applied_value_us_east_1": null,
+    "applied_value_us_east_2": null,
+    "existing_usage_or_reservations_vcpus": null,
+    "needed_total_rule": "Existing counted G/VT usage/reservations plus the allocation's required_vcpus_for_new_workload.",
+    "spot_has_separate_quota": true,
+    "capacity_note": "Quota approval does not guarantee launch capacity in an availability zone.",
+    "account_read_status": "No authenticated AWS CLI/connector was available in this workspace; applied values have not been verified."
+  },
+  "price_assumptions": {
+    "currency": "USD",
+    "whole_instance_hourly_rate": null,
+    "rate_region": null,
+    "rate_source": null,
+    "rate_observed_at": null,
+    "rate_includes_bundled_cpu_and_ram": true,
+    "storage_transfer_and_other_fees": "Record separately from compute; values pending allocation and usage.",
+    "pricing_note": "Populate from current official regional pricing or an actual invoice. Do not present a hypothetical hourly rate as an observed price."
+  },
+  "existing_storage": {
+    "volume_type": "gp3",
+    "provisioned_gib": 100,
+    "region": "us-east-1",
+    "device_name": "/dev/sda1",
+    "encrypted": true,
+    "evidence": "100 GiB, attached/in-use and encryption shown in user screenshot; gp3 confirmed by user.",
+    "free_gib": null,
+    "provisioned_iops": null,
+    "provisioned_throughput_mibps": null,
+    "capacity_price_usd_per_gib_month": 0.08,
+    "estimated_base_capacity_usd_per_full_month": 8.0,
+    "rate_checked_date": "2026-12-08",
+    "rate_sources": ["https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-storage-compare-volume-types.html", "https://aws.amazon.com/ebs/pricing/"],
+    "excluded_from_base_estimate": "Additional provisioned performance, snapshots, other services, taxes and account credits/discounts.",
+    "billing_rule": "Provisioned gp3 capacity is billed while retained, including while the instance is stopped.",
+    "project_cost_allocation": "Report existing storage overhead separately. Using free space without resizing, increasing provisioned performance, or extending retention adds no incremental capacity charge. Do not charge the entire existing volume repeatedly to each adapter.",
+    "preflight": "Check mounted filesystem free space after SSH connection; allocated size is not free space."
+  },
+  "cost_formulas": {
+    "training_compute_usd": "sum(each instance's attributable billed hours * its whole-instance hourly rate)",
+    "specialist_training_total_usd": "sum(training costs of four independent specialists), including retries attributable to each run",
+    "serving_usd_per_1000_attempts": "1000 * measured serving instance cost for the common workload / number of attempted messages",
+    "serial_single_instance_serving_estimate": "1000 * end_to_end_workload_wall_seconds / attempted_messages / 3600 * whole_instance_hourly_rate",
+    "amortized_total_usd_at_n_messages": "one_time_training_and_declared_setup_cost_usd + n_messages / 1000 * serving_usd_per_1000_attempts",
+    "amortized_usd_per_1000_at_n_messages": "1000 * amortized_total_usd_at_n_messages / n_messages"
+  },
+  "measurement_requirements": [
+    "Record actual GPU model/count/memory, instance type, region, software, model/tokenizer/adapters, precision, sequence lengths, batch/concurrency, and price evidence.",
+    "Pilot forward, backward, optimizer, checkpoint save/reload and generation before scheduling all jobs.",
+    "Measure training elapsed wall time and summed billed instance/GPU hours separately.",
+    "For four separate instances, sum their individual billed durations. For a multi-GPU host, charge the entire host while it remains allocated, including idle devices.",
+    "Use explicit warmup, CUDA-synchronized device timing, and wall-clock end-to-end timing that includes CPU routing, tokenization, transfer, adapter switching, and generation.",
+    "Benchmark isolated serving workloads, separately from concurrent training jobs; use the same hardware/backend/precision/batching across response systems.",
+    "Report batch-1 latency and a separately labeled batched-throughput scenario if measured. Use actual generated tokens, attempted messages, successful replies, and failures.",
+    "Do not double-count CPU/RAM already included in the GPU instance rate; separately hosted router services have separate costs.",
+    "Separate deployment inference from BERTScore, reference NLL/PPL scoring, human rating, sweeps, and dataset/reference creation costs.",
+    "Reuse of oracle/predicted responses may save experiment compute; estimate deployed routing/generation cost per condition without making cached routes free.",
+    "Keep original CPU router measurements as historical results. Revalidate on validation if a GPU router's backend/precision changes.",
+    "Use source/configuration hashes and durable independent checkpoints. Account provisioning and any billed job launch require an explicit concrete run decision."
+  ],
+  "sources_checked_2026_12_08": [
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html"
+  ]
+}

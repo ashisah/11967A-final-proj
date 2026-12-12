@@ -1,0 +1,30 @@
+{
+  "rows": [
+    {
+      "correct_specialist": "delivery",
+      "corrected_f1": 0.983583,
+      "example_id": "bitext-02356",
+      "original_f1": 0.860608,
+      "original_specialist": "escalation",
+      "reported_difference": 0.122975
+    },
+    {
+      "correct_specialist": "delivery",
+      "corrected_f1": 0.979876,
+      "example_id": "bitext-25117",
+      "original_f1": 0.895461,
+      "original_specialist": "orders",
+      "reported_difference": 0.084414
+    },
+    {
+      "correct_specialist": "delivery",
+      "corrected_f1": 0.982797,
+      "example_id": "bitext-25202",
+      "original_f1": 0.913714,
+      "original_specialist": "orders",
+      "reported_difference": 0.069083
+    }
+  ],
+  "scope": "post-test diagnostic",
+  "source": "EC2 diagnostic table supplied by the user in this conversation; corrected scores rounded to six decimal places; raw diagnostic files not downloaded locally"
+}

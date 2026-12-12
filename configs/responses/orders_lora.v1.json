@@ -1,0 +1,56 @@
+{
+  "run_name": "harborlight-orders-lora-v1",
+  "seed": 42,
+  "partition": "orders",
+  "dataset_config": "configs/responses/data.v1.json",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "tokenizer_cache": "models/tokenizers/qwen25-15b-989aa798",
+  "attention_implementation": "sdpa",
+  "precision": "bfloat16",
+  "max_sequence_length": 1536,
+  "microbatch_size": 1,
+  "gradient_accumulation_steps": 16,
+  "epochs": 3,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.0,
+  "warmup_ratio": 0.03,
+  "max_grad_norm": 1.0,
+  "gradient_checkpointing": true,
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "save_every_optimizer_steps": 100,
+  "evaluate_at_epoch_end": true,
+  "checkpoint_selection": "minimum token-weighted assistant-only validation NLL",
+  "pilot": {
+    "train_examples_per_intent": 2,
+    "validation_examples_per_intent": 1,
+    "optimizer_steps": 3,
+    "max_new_tokens": 160
+  },
+  "aws": {
+    "instance_type": "g5.2xlarge",
+    "region": "us-east-1",
+    "instance_hourly_usd": null
+  },
+  "intents": [
+    "place_order",
+    "change_order",
+    "cancel_order"
+  ],
+  "initialization": "original_base_fresh_lora"
+}

@@ -1,0 +1,222 @@
+{
+  "human_review": "pending",
+  "interval_method": "2,000 paired percentile-bootstrap resamples of original duplicate groups; seed 42; 95% intervals",
+  "paired_differences": [
+    {
+      "intent_macro_f1_ci_high": 0.10933642736786099,
+      "intent_macro_f1_ci_low": 0.10475026686056632,
+      "intent_macro_f1_difference": 0.107146456533739,
+      "mean_f1_ci_high": 0.11032692782328155,
+      "mean_f1_ci_low": 0.10461733575711087,
+      "mean_f1_difference": 0.10744461405510997,
+      "system_a": "qwen15b/generalist",
+      "system_b": "qwen15b/guided_shots1"
+    },
+    {
+      "intent_macro_f1_ci_high": 0.11011053702865173,
+      "intent_macro_f1_ci_low": 0.10555853491516244,
+      "intent_macro_f1_difference": 0.10800700502601002,
+      "mean_f1_ci_high": 0.11142372542145185,
+      "mean_f1_ci_low": 0.10556952442787564,
+      "mean_f1_difference": 0.10845189071169092,
+      "system_a": "qwen15b/tfidf_specialists",
+      "system_b": "qwen15b/guided_shots1"
+    },
+    {
+      "intent_macro_f1_ci_high": 0.0022515922319081916,
+      "intent_macro_f1_ci_low": -0.0005813427632689022,
+      "intent_macro_f1_difference": 0.0008605484922710183,
+      "mean_f1_ci_high": 0.002668846282481088,
+      "mean_f1_ci_low": -0.0004980313513769763,
+      "mean_f1_difference": 0.0010072766565809577,
+      "system_a": "qwen15b/tfidf_specialists",
+      "system_b": "qwen15b/generalist"
+    }
+  ],
+  "routing_results": {
+    "examples": 1020,
+    "wrong_intents": 8,
+    "wrong_specialists": 3
+  },
+  "scope": "held-out test",
+  "systems": {
+    "qwen15b/generalist": {
+      "by_intent": {
+        "cancel_order": {
+          "examples": 43,
+          "mean_f1": 0.982270014840503
+        },
+        "change_order": {
+          "examples": 85,
+          "mean_f1": 0.9855588576372932
+        },
+        "change_shipping_address": {
+          "examples": 96,
+          "mean_f1": 0.9801001896460851
+        },
+        "check_refund_policy": {
+          "examples": 97,
+          "mean_f1": 0.9911706595076728
+        },
+        "complaint": {
+          "examples": 100,
+          "mean_f1": 0.9835612988471985
+        },
+        "contact_human_agent": {
+          "examples": 98,
+          "mean_f1": 0.9781440605922621
+        },
+        "delivery_options": {
+          "examples": 66,
+          "mean_f1": 0.9858545417135413
+        },
+        "delivery_period": {
+          "examples": 99,
+          "mean_f1": 0.9865317061693981
+        },
+        "get_refund": {
+          "examples": 91,
+          "mean_f1": 0.9590503599617507
+        },
+        "place_order": {
+          "examples": 99,
+          "mean_f1": 0.9848930414276894
+        },
+        "track_order": {
+          "examples": 78,
+          "mean_f1": 0.9832790646797571
+        },
+        "track_refund": {
+          "examples": 68,
+          "mean_f1": 0.9777089979718713
+        }
+      },
+      "empty_candidates": 0,
+      "examples": 1020,
+      "intent_macro_f1": 0.9815102327495852,
+      "mean_f1": 0.9815181813403672,
+      "mean_precision": 0.980136513651586,
+      "mean_recall": 0.9830027671421275,
+      "scorer_truncated_examples": 0
+    },
+    "qwen15b/guided_shots1": {
+      "by_intent": {
+        "cancel_order": {
+          "examples": 43,
+          "mean_f1": 0.8688843555228655
+        },
+        "change_order": {
+          "examples": 85,
+          "mean_f1": 0.8752350176081938
+        },
+        "change_shipping_address": {
+          "examples": 96,
+          "mean_f1": 0.8657246138900518
+        },
+        "check_refund_policy": {
+          "examples": 97,
+          "mean_f1": 0.8595775685359522
+        },
+        "complaint": {
+          "examples": 100,
+          "mean_f1": 0.8827921128273011
+        },
+        "contact_human_agent": {
+          "examples": 98,
+          "mean_f1": 0.8755130591441174
+        },
+        "delivery_options": {
+          "examples": 66,
+          "mean_f1": 0.8872428518353086
+        },
+        "delivery_period": {
+          "examples": 99,
+          "mean_f1": 0.8820463533353324
+        },
+        "get_refund": {
+          "examples": 91,
+          "mean_f1": 0.8598622443911793
+        },
+        "place_order": {
+          "examples": 99,
+          "mean_f1": 0.8724559822467842
+        },
+        "track_order": {
+          "examples": 78,
+          "mean_f1": 0.8842614445930872
+        },
+        "track_refund": {
+          "examples": 68,
+          "mean_f1": 0.8787697106599808
+        }
+      },
+      "empty_candidates": 0,
+      "examples": 1020,
+      "intent_macro_f1": 0.8743637762158462,
+      "mean_f1": 0.8740735672852572,
+      "mean_precision": 0.8729035139083863,
+      "mean_recall": 0.8755747126597985,
+      "scorer_truncated_examples": 0
+    },
+    "qwen15b/tfidf_specialists": {
+      "by_intent": {
+        "cancel_order": {
+          "examples": 43,
+          "mean_f1": 0.9810345339220624
+        },
+        "change_order": {
+          "examples": 85,
+          "mean_f1": 0.9859331250190735
+        },
+        "change_shipping_address": {
+          "examples": 96,
+          "mean_f1": 0.9795939878871044
+        },
+        "check_refund_policy": {
+          "examples": 97,
+          "mean_f1": 0.9909553822782851
+        },
+        "complaint": {
+          "examples": 100,
+          "mean_f1": 0.9833017897605896
+        },
+        "contact_human_agent": {
+          "examples": 98,
+          "mean_f1": 0.9808103648983703
+        },
+        "delivery_options": {
+          "examples": 66,
+          "mean_f1": 0.9867358668283983
+        },
+        "delivery_period": {
+          "examples": 99,
+          "mean_f1": 0.9835289674575882
+        },
+        "get_refund": {
+          "examples": 91,
+          "mean_f1": 0.976306540625436
+        },
+        "place_order": {
+          "examples": 99,
+          "mean_f1": 0.9840745829572581
+        },
+        "track_order": {
+          "examples": 78,
+          "mean_f1": 0.9792815156472034
+        },
+        "track_refund": {
+          "examples": 68,
+          "mean_f1": 0.9768927176209057
+        }
+      },
+      "empty_candidates": 0,
+      "examples": 1020,
+      "intent_macro_f1": 0.9823707812418562,
+      "mean_f1": 0.9825254579969481,
+      "mean_precision": 0.9809406856111452,
+      "mean_recall": 0.984213291254698,
+      "scorer_truncated_examples": 0
+    }
+  },
+  "test_accessed": true
+}

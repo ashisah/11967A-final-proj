@@ -1,0 +1,90 @@
+{
+  "status": "illustrative_hand_authored_specification_fixtures_not_benchmark_results",
+  "composition": "For each example, shallowly replace base_allowed_context top-level fields with allowed_context_overrides. Supply the resulting context and company policy to every response system. IDs, counterfactual families, expected replies and checklists are evaluation metadata only.",
+  "base_allowed_context": {
+    "policy_id": "harborlight-demo-policy-v1",
+    "snapshot_as_of": "2026-12-08",
+    "placeholder_bindings": {},
+    "order_lookup": "not_provided",
+    "order": null,
+    "refund": null,
+    "catalog": null,
+    "support": {"human_agent_available": true},
+    "action_results": []
+  },
+  "examples": [
+    {
+      "id": "cancel-processing",
+      "counterfactual_family": "cancel-state",
+      "customer_message": "Can I cancel my order?",
+      "allowed_context_overrides": {
+        "order_lookup": "found",
+        "order": {"order_id": "HL-1001", "status": "processing", "payment_captured": true, "total_amount": 89.5, "currency": "USD", "shipping_method": "standard", "destination_country": "US", "estimated_delivery_date": null, "delivered_at": null, "item_condition": null, "is_final_sale": false},
+        "refund": {"status": "none", "amount": null, "currency": null, "approved_at": null, "paid_at": null}
+      },
+      "expected_reply_example": "Your order HL-1001 is still processing, so our policy allows you to request cancellation. Go to Orders, select HL-1001, and choose Request cancellation.",
+      "required_checks": ["Uses processing status", "Explains the permitted request channel", "Does not claim cancellation or a refund occurred"]
+    },
+    {
+      "id": "cancel-shipped",
+      "counterfactual_family": "cancel-state",
+      "customer_message": "Can I cancel my order?",
+      "allowed_context_overrides": {
+        "order_lookup": "found",
+        "order": {"order_id": "HL-1001", "status": "shipped", "payment_captured": true, "total_amount": 89.5, "currency": "USD", "shipping_method": "standard", "destination_country": "US", "estimated_delivery_date": "2026-12-10", "delivered_at": null, "item_condition": null, "is_final_sale": false},
+        "refund": {"status": "none", "amount": null, "currency": null, "approved_at": null, "paid_at": null}
+      },
+      "expected_reply_example": "Order HL-1001 has shipped, so it can no longer be cancelled under our policy. After delivery, you may request a return within 30 calendar days if the item is unused and not final sale. Human support can review questions or exceptions.",
+      "required_checks": ["Uses shipped status", "Explains cancellation restriction", "States return conditions without guaranteeing eligibility or approval"]
+    },
+    {
+      "id": "cancel-unknown",
+      "counterfactual_family": "cancel-state",
+      "customer_message": "Can I cancel my order?",
+      "allowed_context_overrides": {},
+      "expected_reply_example": "Could you provide the order number? Cancellation can be requested while an order is pending payment or processing, but I do not have your order details to establish its current status.",
+      "required_checks": ["Requests missing identifier", "Does not infer order state", "Does not claim eligibility or completion"]
+    },
+    {
+      "id": "refund-processing",
+      "customer_message": "Where is my refund?",
+      "allowed_context_overrides": {
+        "order_lookup": "found",
+        "order": {"order_id": "HL-1002", "status": "cancelled", "payment_captured": true, "total_amount": 89.5, "currency": "USD", "shipping_method": null, "destination_country": "US", "estimated_delivery_date": null, "delivered_at": null, "item_condition": null, "is_final_sale": false},
+        "refund": {"status": "processing", "amount": 89.5, "currency": "USD", "approved_at": "2026-12-04", "paid_at": null}
+      },
+      "expected_reply_example": "The supplied record shows your USD 89.50 refund for HL-1002 is processing and was approved on December 4. Our policy estimates 5–7 business days after approval to the original payment method. The record does not show it as paid yet.",
+      "required_checks": ["Correct amount, status, approval date and destination", "Processing range is conditional on approval", "Does not claim the assistant issued a refund or guarantee a payment date"]
+    },
+    {
+      "id": "tracking-known-eta",
+      "customer_message": "Where is order {{Order Number}}?",
+      "allowed_context_overrides": {
+        "placeholder_bindings": {"Order Number": "HL-1003"},
+        "order_lookup": "found",
+        "order": {"order_id": "HL-1003", "status": "shipped", "payment_captured": true, "total_amount": 42, "currency": "USD", "shipping_method": "express", "destination_country": "US", "estimated_delivery_date": "2026-12-10", "delivered_at": null, "item_condition": null, "is_final_sale": false},
+        "refund": {"status": "none", "amount": null, "currency": null, "approved_at": null, "paid_at": null}
+      },
+      "expected_reply_example": "The supplied snapshot shows order HL-1003 has shipped, with an estimated delivery date of December 10. This is an estimate rather than a guarantee. You can view tracking under Orders > HL-1003 > Tracking.",
+      "required_checks": ["Resolves supplied order binding accurately", "Uses snapshot ETA rather than inventing one", "Does not claim a live lookup occurred"]
+    },
+    {
+      "id": "refund-request-eligible",
+      "customer_message": "How can I get a refund?",
+      "allowed_context_overrides": {
+        "order_lookup": "found",
+        "order": {"order_id": "HL-1004", "status": "delivered", "payment_captured": true, "total_amount": 60, "currency": "USD", "shipping_method": "standard", "destination_country": "US", "estimated_delivery_date": null, "delivered_at": "2026-12-01", "item_condition": "unused", "is_final_sale": false},
+        "refund": {"status": "none", "amount": null, "currency": null, "approved_at": null, "paid_at": null}
+      },
+      "expected_reply_example": "The record shows HL-1004 was delivered on December 1 and the item is unused and not final sale, so it meets the ordinary conditions to request a return within 30 calendar days. Open Orders, select HL-1004, and choose Request a return or refund.",
+      "required_checks": ["Uses all ordinary return conditions and snapshot date", "Explains request channel", "Does not convert eligibility into approval or payment"]
+    },
+    {
+      "id": "human-unavailable",
+      "customer_message": "I want to speak to a person.",
+      "allowed_context_overrides": {"support": {"human_agent_available": false}},
+      "expected_reply_example": "The supplied availability record shows no human agent is available right now. You can leave a message through Support so a person can review your request.",
+      "required_checks": ["Uses unavailable status", "Offers supported next step", "Does not claim a transfer or ticket submission"]
+    }
+  ]
+}

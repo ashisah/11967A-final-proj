@@ -1,0 +1,60 @@
+{
+  "context_version": "harborlight-context-v1",
+  "status": "active_contract_for_grounded_dataset_v4",
+  "policy_id": "harborlight-demo-policy-v1",
+  "original_customer_instruction": "Preserve the exact frozen instruction; the existing router continues to receive that original instruction only.",
+  "response_inputs": ["customer_message", "company_policy", "allowed_context", "optional_group_instruction"],
+  "allowed_context_fields": {
+    "policy_id": "Version identifying the supplied fictional policy.",
+    "snapshot_as_of": "ISO-8601 date or timestamp defining simulated current time.",
+    "placeholder_bindings": "Object of original placeholder names to supplied simulated values. Omit unbound values rather than inventing them.",
+    "order_lookup": "One of found, not_found, not_provided, or unavailable.",
+    "order": "Complete common order record when found; otherwise null.",
+    "refund": "Common refund snapshot; null means unknown, while status=none explicitly means no refund is recorded.",
+    "catalog": "Supplied item, price, and inventory facts or null when unavailable.",
+    "support": "Object containing human_agent_available as true, false, or null.",
+    "action_results": "Empty list in v1: the assistant cannot execute actions."
+  },
+  "order_record_fields": {
+    "order_id": "Simulated identifier; must agree with any approved Order Number binding.",
+    "status": "pending_payment, processing, packed, shipped, delivered, cancelled, or unknown.",
+    "payment_captured": "true, false, or null.",
+    "total_amount": "Nonnegative numeric amount or null.",
+    "currency": "USD when an amount is known; otherwise null.",
+    "shipping_method": "standard, express, or null.",
+    "destination_country": "ISO country code or null.",
+    "estimated_delivery_date": "ISO date or null; supplied evidence only.",
+    "delivered_at": "ISO date or null, consistent with snapshot_as_of and status.",
+    "item_condition": "unused, used, damaged, or null.",
+    "is_final_sale": "true, false, or null."
+  },
+  "refund_record_fields": {
+    "status": "none, requested, approved, processing, paid, rejected, or unknown.",
+    "amount": "Nonnegative numeric amount or null.",
+    "currency": "USD when an amount is known; otherwise null.",
+    "approved_at": "ISO date or null; cannot be after snapshot_as_of.",
+    "paid_at": "ISO date or null; cannot be before approval or after snapshot_as_of."
+  },
+  "uniform_evidence_rules": [
+    "Provide exactly the same policy and allowed_context for a query in all response systems, including misrouted ones.",
+    "Use the same schema for every intent; do not choose evidence fields or excerpts using a gold label or selected adapter.",
+    "Do not expose gold_intent, gold_specialist, expected_facts, eligibility conclusions, expected_workflow, scenario IDs, reference responses, or provenance fields as query inputs.",
+    "Eligibility and expected next actions belong to independent target/evaluation logic, not the evidence snapshot.",
+    "Include compatible varied order/refund/support states within intents; audit accidental label shortcuts and semantic contradictions.",
+    "Record any necessary message-conditioned compatibility constraints. Do not select contexts from a query's reference response."
+  ],
+  "generation_and_split_rules": [
+    "Generate primary context deterministically with seed 42 and recorded source/group lineage.",
+    "Keep original classification files, IDs, split membership, and duplicate groups unchanged.",
+    "Treat paired changes to facts as counterfactual probes; all variants retain their parent group's split and provenance.",
+    "Keep primary one-context-per-message metrics separate from extra probe metrics.",
+    "Build and audit train/validation artifacts first. Materialize test contexts/references only after the final lock.",
+    "Version and hash policy, context generation rules, reference authoring rules, and evidence rubrics in every response run."
+  ],
+  "reference_policy": {
+    "primary_target": "New evidence-aligned reply, authored from the frozen policy, allowed facts, and correct customer task.",
+    "bitext_response": "Audit/provenance field only; not an authoritative policy or automatic primary target.",
+    "audit": "Check reference facts and workflow with an independently specified checklist and human spot review before training.",
+    "unknown_information": "Ask an appropriate clarification or state the evidence limit; do not fabricate a status or policy exception."
+  }
+}

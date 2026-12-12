@@ -1,0 +1,28 @@
+dataset_label,project_label,include,reason
+cancel_order,cancel_order,True,Exact source label retained; operational definition in configs/intents.json.
+change_order,change_order,True,Exact source label retained; operational definition in configs/intents.json.
+change_shipping_address,change_shipping_address,True,Exact source label retained; operational definition in configs/intents.json.
+check_cancellation_fee,,False,"Cancellation pricing, outside the 12-intent routing scope."
+check_invoice,,False,"Account, invoice, or payment workflow outside fulfillment routing scope."
+check_payment_methods,,False,"Account, invoice, or payment workflow outside fulfillment routing scope."
+check_refund_policy,check_refund_policy,True,Exact source label retained; operational definition in configs/intents.json.
+complaint,complaint,True,Exact source label retained; operational definition in configs/intents.json.
+contact_customer_service,,False,"General support contact, distinct from explicit human-agent routing."
+contact_human_agent,contact_human_agent,True,Exact source label retained; operational definition in configs/intents.json.
+create_account,,False,"Account, invoice, or payment workflow outside fulfillment routing scope."
+delete_account,,False,"Account, invoice, or payment workflow outside fulfillment routing scope."
+delivery_options,delivery_options,True,Exact source label retained; operational definition in configs/intents.json.
+delivery_period,delivery_period,True,Exact source label retained; operational definition in configs/intents.json.
+edit_account,,False,"Account, invoice, or payment workflow outside fulfillment routing scope."
+get_invoice,,False,"Account, invoice, or payment workflow outside fulfillment routing scope."
+get_refund,get_refund,True,Exact source label retained; operational definition in configs/intents.json.
+newsletter_subscription,,False,"Newsletter subscription, outside fulfillment routing scope."
+payment_issue,,False,"Account, invoice, or payment workflow outside fulfillment routing scope."
+place_order,place_order,True,Exact source label retained; operational definition in configs/intents.json.
+recover_password,,False,"Account, invoice, or payment workflow outside fulfillment routing scope."
+registration_problems,,False,"Account, invoice, or payment workflow outside fulfillment routing scope."
+review,,False,"Product/service reviews, distinct from complaint handling."
+set_up_shipping_address,,False,"Initial address setup, distinct from modifying an existing address."
+switch_account,,False,"Account, invoice, or payment workflow outside fulfillment routing scope."
+track_order,track_order,True,Exact source label retained; operational definition in configs/intents.json.
+track_refund,track_refund,True,Exact source label retained; operational definition in configs/intents.json.

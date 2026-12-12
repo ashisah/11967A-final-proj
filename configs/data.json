@@ -1,0 +1,14 @@
+{
+  "dataset_id": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+  "filename": "Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv",
+  "sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "license": "cdla-sharing-1.0",
+  "seed": 42,
+  "review_examples_per_intent": 25,
+  "near_duplicate_threshold": 0.92,
+  "tfidf": {"analyzer": "char_wb", "ngram_range": [3, 5], "norm": "l2", "lowercase": false, "dtype": "float64"},
+  "similarity_batch_size": 128,
+  "split_ratios": {"train": 0.8, "validation": 0.1, "test": 0.1},
+  "max_class_fraction_deviation": 0.02
+}

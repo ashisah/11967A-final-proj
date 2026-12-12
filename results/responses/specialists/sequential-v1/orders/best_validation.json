@@ -1,0 +1,7 @@
+{
+  "examples": 227,
+  "optimizer_step": 342,
+  "response_nll": 0.019293636523447535,
+  "response_ppl": 1.0194809615159184,
+  "response_tokens": 13077
+}

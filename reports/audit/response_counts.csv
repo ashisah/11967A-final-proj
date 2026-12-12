@@ -1,0 +1,13 @@
+intent,train,validation
+cancel_order,347,43
+change_order,683,85
+change_shipping_address,769,96
+check_refund_policy,780,97
+complaint,797,100
+contact_human_agent,783,98
+delivery_options,524,65
+delivery_period,792,99
+get_refund,725,91
+place_order,794,99
+track_order,627,78
+track_refund,548,68

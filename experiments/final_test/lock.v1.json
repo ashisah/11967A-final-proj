@@ -1,0 +1,255 @@
+{
+  "adapters": {
+    "delivery": {
+      "adapter_config_sha256": "e10a8a25e3cc73dfc4dbb6ece84d6fab938113cfc751778fcff775f8311e44f1",
+      "adapter_sha256": "4cce8e63a7768a64140b91b78a596777d31625d4c5c64f6bdb52a1eb3a0efe36",
+      "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "run_dir": "results/responses/specialists/sequential-v1/delivery",
+      "training_run_sha256": "4f4fa9d1df70e42b7fbd8982b990ad2a79b52702163e8b15a5bca332ebefd466"
+    },
+    "escalation": {
+      "adapter_config_sha256": "095a6c3a79016d4a9adf4b0abd25e3a707ed5e01f4f1dda5f001b11a84488ccc",
+      "adapter_sha256": "4fd13a1f5cbc94a5299adb1d56e8841e305fc08c9eee5d637430500ced269ad0",
+      "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "run_dir": "results/responses/specialists/sequential-v1/escalation",
+      "training_run_sha256": "57b6069b64acec6a5233aa66071587a79cb6e1a31411d7ab3076c71882b22ed6"
+    },
+    "generalist": {
+      "adapter_config_sha256": "29d7037222a8f0d9f06779ce39e7399cea1b715bf4d55a5255c327d5d7c3e5d0",
+      "adapter_sha256": "1e1ad7280a09d8d417460d90092adb2dd81d44c8be816df0333b267ed3270529",
+      "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "run_dir": "results/responses/generalist/20261209T033945611809Z",
+      "training_run_sha256": "93cadab985eb13259133c03586e37cab76eaf5b895479a91e347ceee25934706"
+    },
+    "orders": {
+      "adapter_config_sha256": "1bacd7a31655faca7fd5764715f86313c8fb49a810aea64beef9202d8e8fceb8",
+      "adapter_sha256": "e3864a021e98132ca0f9a6b08391030cbcda3ed93117ae0fd5c3ad494b7964e1",
+      "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "run_dir": "results/responses/specialists/sequential-v1/orders",
+      "training_run_sha256": "30d36a2e7e6cec91597f0194619d2cb73946d63f67700489f2f8d30b8d389130"
+    },
+    "refunds": {
+      "adapter_config_sha256": "e29d6f2021da17840261711b3ffe4d21a4037a53810259fb4a8741029993cd80",
+      "adapter_sha256": "7d957f749f627407b3e4f51bfa4e79d2d47b75d899d568f626f3b8e260971dcd",
+      "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "run_dir": "results/responses/specialists/sequential-v1/refunds",
+      "training_run_sha256": "5c85a8bad5109ec995c9f60bb3643b61ddb5be26380959e71a0f2a5abb96b6b1"
+    }
+  },
+  "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "bootstrap": {
+    "interval": 95,
+    "paired": true,
+    "repetitions": 2000,
+    "sampling_unit": "original duplicate group",
+    "seed": 42
+  },
+  "data_config": {
+    "contract_file": "configs/responses/context_contract.v1.json",
+    "dataset_version": "harborlight-grounded-v4",
+    "development_splits": [
+      "train",
+      "validation"
+    ],
+    "output_dir": "data/responses/harborlight-grounded-v4",
+    "policy_file": "configs/responses/company_policy.v1.json",
+    "reference_method": "versioned deterministic task/state templates; original Bitext responses retained only as provenance",
+    "review_examples_per_intent": 3,
+    "seed": 42,
+    "snapshot_date": "2026-12-08"
+  },
+  "demonstration_ids": [
+    "bitext-00246",
+    "bitext-01837",
+    "bitext-02062",
+    "bitext-06895",
+    "bitext-07517",
+    "bitext-09375",
+    "bitext-12749",
+    "bitext-13329",
+    "bitext-16839",
+    "bitext-19547",
+    "bitext-25275",
+    "bitext-26412"
+  ],
+  "expected_gpu_packages": {
+    "accelerate": "1.6.0",
+    "numpy": "1.26.4",
+    "peft": "0.15.2",
+    "safetensors": "0.5.3",
+    "tokenizers": "0.21.1",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.51.3"
+  },
+  "frozen_at_utc": "2026-12-11T03:10:37.721883+00:00",
+  "generation_config": {
+    "attention_implementation": "sdpa",
+    "batch_size": 1,
+    "context_tokens": 8192,
+    "max_new_tokens": 160,
+    "models": {
+      "qwen15b": {
+        "expected_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "role": "Primary model, matched to the fine-tuning backbone",
+        "tokenizer_cache": "models/tokenizers/qwen25-15b-989aa798"
+      }
+    },
+    "precision": "bfloat16",
+    "score_reference_nll": true,
+    "seed": 42,
+    "selection": "Save all generated/reference pairs. Select the primary Qwen1.5B prompt after response similarity and evidence checks; do not rank by NLL alone.",
+    "shots_per_intent": [
+      1
+    ],
+    "test_access": true,
+    "validation_examples_per_intent": 2,
+    "variants": [
+      "guided"
+    ],
+    "version": "harborlight-gpu-response-icl-v1"
+  },
+  "human_review": {
+    "checks": [
+      "supported facts",
+      "policy compliance",
+      "appropriate next step",
+      "no invented completed action"
+    ],
+    "proposed_sample": "3 messages per intent, ordered by SHA256(42:human-test:example_id); same messages for all systems; model names hidden",
+    "status": "pending"
+  },
+  "known_limitations": [
+    "one training seed",
+    "synthetic policy and template references",
+    "human ratings pending",
+    "no oracle-specialist condition in this requested final run"
+  ],
+  "metric_config": {
+    "allow_tf32": false,
+    "batch_size": 8,
+    "empty_candidate_policy": "precision, recall, and F1 are zero; retain the example",
+    "idf": false,
+    "interpretation": "Reference similarity, not factual accuracy; evidence/workflow review remains required",
+    "language": "en",
+    "max_scorer_tokens": 512,
+    "model_id": "FacebookAI/roberta-large",
+    "model_revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+    "num_layers": 17,
+    "overlength_policy": "reject before scoring; no silent truncation",
+    "package_version": "0.3.13",
+    "precision": "float32",
+    "ranking": "descending mean per-intent F1, then mean per-example F1, then condition name",
+    "rescale_with_baseline": false,
+    "text_normalization": "Preserve raw strings; use BERTScore 0.3.13 standard sentence encoding",
+    "use_fast_tokenizer": false,
+    "version": "harborlight-bertscore-v1"
+  },
+  "required_files_sha256": {
+    "analysis/local_response_icl.py": "6ac2c9d2ddbaa41c1ef92f18622fe96236d50c63e08b82f94dc8452e09a33a81",
+    "configs/responses/company_policy.v1.json": "f44016df5c045937ee9ce100fbfcf6ecc4433dc2bb62351eb25314c02cf783d2",
+    "configs/responses/context_contract.v1.json": "838495f1d1bf9e42a0f79f3550c0842f6b0ce2a55b18665e1e913440642289a9",
+    "configs/responses/data.v1.json": "1d1d74910767f0b76ee1f893291498c232b8ac0492fc7b23b424e31ceede5f68",
+    "configs/responses/delivery_lora.v1.json": "24806fc2faaf43eb5703ae86f824b4f7cb974ababc111c67efb459f6603193dd",
+    "configs/responses/escalation_lora.v1.json": "07fbb4b7ce5388775adb7414ef68e3784e62f7841151530d8115c3f650b147dd",
+    "configs/responses/generalist_lora.v1.json": "631e00da9bd565094547d349d8a80c08e8378aaa71b21cfa98f15fcc22111d44",
+    "configs/responses/orders_lora.v1.json": "36fc0578f605166696f9883a2d016f90e89d055fab9d3ca253dfd6ee2fb5e0ff",
+    "configs/responses/refunds_lora.v1.json": "1a4833201216548359b7a56f399490d57b61c96716263401cc9c7b8be54455c0",
+    "data/responses/harborlight-grounded-v4/manifest.json": "81dee002fd978955a06bd80fbbbb8e0b46c171acd10cdfa07ed84ccd3e783cb6",
+    "data/splits/manifest.json": "909af4317b369bd517b4fee1dde118fa06c6cc90366d8f61ce9ef7ae483c62d3",
+    "experiments/bertscore/config.v1.json": "ce92b9b14497e34792ac39aeab3c4e5dbfdaef15dd3e24d7675aa7edfc1802c8",
+    "experiments/bertscore/run.py": "d89e1706387c4771c358790b3ad0855d959785afaabcd24034338b82c5caef32",
+    "experiments/final_test/__init__.py": "7cc625670883bd0215cec34cb001525da8c0c14e0accc98b7ee25e9e71f632cc",
+    "experiments/final_test/package.py": "64d7f2664c029c928279809774d9558d598a35e1ebbcd8651eae9bd73b86c7f2",
+    "experiments/final_test/run.py": "fa24f644a4a5ea53bfcc4eef1cd166412cc3a5a888829bdadf93a8e06673782d",
+    "experiments/final_test/score.py": "af28a288a8b3ca93296834da4a49cddb8873ebb9922bfd60024ef67ceb6214c1",
+    "experiments/response_icl/config.v1.json": "baceb65bb921716a39980608e1921e2b336da3119c515a5225fa518eaeff41b9",
+    "experiments/response_icl/full_validation.py": "433111809e24eceb69e77fd352878fb5bb92ddce95d2a1decd424e977cac2d5a",
+    "experiments/response_icl/run.py": "1ed435176cba3d4ddd59dd3185debf2bc4aa5951f54397d6b5960c36dd5dd2d6",
+    "experiments/response_validation/run.py": "483898c3d0c7f996d291a8e7d0ab32bf77ab1d5152ba131a93f4f5899b0fd462",
+    "models/tokenizers/qwen25-15b-989aa798/config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "models/tokenizers/qwen25-15b-989aa798/generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "models/tokenizers/qwen25-15b-989aa798/merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "models/tokenizers/qwen25-15b-989aa798/provenance.json": "a50cd1ece75fcdbfdc4d1725e3a3395a6c26fbaad6e989584472481779b8a2f7",
+    "models/tokenizers/qwen25-15b-989aa798/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "models/tokenizers/qwen25-15b-989aa798/tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "models/tokenizers/qwen25-15b-989aa798/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "requirements-responses.txt": "07b3cb3f0169be59058f9e4fc16814ebf4aa871ef65d9a3de455eae6e9d51980",
+    "scripts/run_final_test.sh": "1c4bfc36e2b5525ddc73772f13e20f36382631b510c2cfa7fe7b2d219f36493a",
+    "src/common.py": "fcba471b2facb4e06ef42f23e23335b63010938c2811b00d03509dff9557bb10",
+    "src/responses/data.py": "8f284e73d53e5f4f2d82f9f357bd0c465fe4f01cff45c0bdf5d3c32f2aa8eb79",
+    "src/responses/grounding.py": "019efdeaab25122c76164cbf991417204d5be1657d30d263e178d7066c63ef76",
+    "src/responses/prepare.py": "1ea92a99d24d071a4da514a0e2bcd845b77fea617ecba5893cc781ca750dbeaf",
+    "src/responses/prompting.py": "f4a6571f80f71a82ecdf8a17382a366beaba6a1f35f413259091926a2bc8b7b2",
+    "src/responses/train.py": "4600f55df23471245c65606e352a6fad0922383dee46bced3fd0a89cd6276137",
+    "src/responses/training.py": "f2f5996bc3204e18ca716f12f27c387f5d52e92de43b0b2295fbe36f621697d7",
+    "tests/test_final_test.py": "8f5f6b1b662766064dd4af86a7f159411f4d29d643a16932692fbe1ad348c8cd"
+  },
+  "router_manifest_sha256": "d45688022cc32f2ed0d3de06b689ea624ff420fb0bc1f74b765b1de610173a7b",
+  "selection_basis": "User selected original 1.5B/guided/12-example ICL, generalist best adapter, and TF-IDF-routed best specialists after validation.",
+  "systems": [
+    "qwen15b/guided_shots1",
+    "qwen15b/generalist",
+    "qwen15b/tfidf_specialists"
+  ],
+  "test_source": {
+    "groups": 691,
+    "package_path": "data/final_test/harborlight-v1/classification_test.jsonl",
+    "path": "data/heldout_test/examples.jsonl",
+    "rows": 1020,
+    "sha256": "6cc03dfa3571b127ef82d204328d2e812087847700eb1d9df94744278297ebac"
+  },
+  "timing_scope": "Offline grouped generation plus reference scoring; not a production-serving latency benchmark",
+  "training_config": {
+    "attention_implementation": "sdpa",
+    "aws": {
+      "instance_hourly_usd": null,
+      "instance_type": "g5.2xlarge",
+      "region": "us-east-1"
+    },
+    "checkpoint_selection": "minimum token-weighted assistant-only validation NLL",
+    "dataset_config": "configs/responses/data.v1.json",
+    "epochs": 3,
+    "evaluate_at_epoch_end": true,
+    "gradient_accumulation_steps": 16,
+    "gradient_checkpointing": true,
+    "learning_rate": 0.0002,
+    "lora": {
+      "bias": "none",
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "r": 16,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "max_grad_norm": 1.0,
+    "max_sequence_length": 1536,
+    "microbatch_size": 1,
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "partition": "generalist",
+    "pilot": {
+      "max_new_tokens": 160,
+      "optimizer_steps": 3,
+      "train_examples_per_intent": 2,
+      "validation_examples_per_intent": 1
+    },
+    "precision": "bfloat16",
+    "run_name": "harborlight-generalist-lora-v1",
+    "save_every_optimizer_steps": 100,
+    "seed": 42,
+    "tokenizer_cache": "models/tokenizers/qwen25-15b-989aa798",
+    "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.0
+  },
+  "version": "harborlight-final-test-v1"
+}

@@ -1,0 +1,40 @@
+# Local environments and caches
+.venv*/
+.response-python/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.ssh/
+# Downloaded data, model assets, and generated packages
+models/
+data/raw/
+data/processed/
+data/heldout_test/
+data/splits/train/
+data/splits/validation/
+data/responses/
+data/final_test/
+artifacts/
+tmp/
+*.joblib
+*.safetensors
+*.pt
+*.bin
+*.gguf
+*.installed.txt
+# Report build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+# Internal working notes are not project deliverables
+plan.md
+homework_map.md

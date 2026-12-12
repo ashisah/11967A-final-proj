@@ -1,0 +1,5 @@
+# Existing core libraries are constrained by requirements-responses.txt.
+torch==2.6.0
+bert-score==0.3.13
+pandas==2.2.3
+matplotlib==3.9.4

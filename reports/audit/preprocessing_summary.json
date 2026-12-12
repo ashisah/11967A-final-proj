@@ -1,0 +1,30 @@
+{
+  "conflicting_components_all_intents": 28,
+  "cross_intent_near_edges": 56,
+  "invalid_rows": 0,
+  "largest_retained_group": 58,
+  "method": "Lowercase/whitespace exact collapse; char_wb 3–5 gram TF-IDF cosine >= threshold; transitive connected components across all 27 intents. Keep near variants together, remove only exact duplicates. Quarantine entire conflicting components.",
+  "near_duplicate_edges_all_intents": 12943,
+  "quarantined_rows_all_intents": 423,
+  "quarantined_rows_selected_intents": 89,
+  "raw_rows": 26872,
+  "retained_counts": {
+    "cancel_order": 433,
+    "change_order": 853,
+    "change_shipping_address": 961,
+    "check_refund_policy": 974,
+    "complaint": 997,
+    "contact_human_agent": 979,
+    "delivery_options": 655,
+    "delivery_period": 990,
+    "get_refund": 907,
+    "place_order": 992,
+    "track_order": 783,
+    "track_refund": 684
+  },
+  "retained_groups": 7060,
+  "retained_rows": 10208,
+  "selected_exact_duplicate_rows_removed": 1649,
+  "selected_raw_rows": 11946,
+  "threshold": 0.92
+}

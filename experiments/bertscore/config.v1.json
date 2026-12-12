@@ -1,0 +1,20 @@
+{
+  "version": "harborlight-bertscore-v1",
+  "package_version": "0.3.13",
+  "model_id": "FacebookAI/roberta-large",
+  "model_revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+  "num_layers": 17,
+  "language": "en",
+  "idf": false,
+  "rescale_with_baseline": false,
+  "use_fast_tokenizer": false,
+  "precision": "float32",
+  "allow_tf32": false,
+  "batch_size": 8,
+  "max_scorer_tokens": 512,
+  "overlength_policy": "reject before scoring; no silent truncation",
+  "empty_candidate_policy": "precision, recall, and F1 are zero; retain the example",
+  "text_normalization": "Preserve raw strings; use BERTScore 0.3.13 standard sentence encoding",
+  "ranking": "descending mean per-intent F1, then mean per-example F1, then condition name",
+  "interpretation": "Reference similarity, not factual accuracy; evidence/workflow review remains required"
+}

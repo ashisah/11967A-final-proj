@@ -1,0 +1,78 @@
+{
+  "bert_score_hash": "/home/ubuntu/final-proj-training-20261209T030712Z/harborlight-generalist/models/metric-hf/models--FacebookAI--roberta-large/snapshots/722cf37b1afa9454edce342e7895e588b6ff1d59_L17_no-idf_version=0.3.12(hug_trans=4.51.3)",
+  "bertscore_computed": true,
+  "bootstrap_repetitions": 2000,
+  "bootstrap_seed": 42,
+  "fingerprint": "91781abddc8794e05acd158c143c54c019dba8c9267bacb47879ec33600ca26c",
+  "generation_fingerprint": "b072cd014570d0b2136fd366fed9430e99ecab6705588ce365d03ae26b10b3d5",
+  "lock_sha256": "8264833d5b42c37e4a4443271121201184f6d69285e553a09d3a49d32ba250a1",
+  "metric_configuration": {
+    "allow_tf32": false,
+    "batch_size": 8,
+    "empty_candidate_policy": "precision, recall, and F1 are zero; retain the example",
+    "idf": false,
+    "interpretation": "Reference similarity, not factual accuracy; evidence/workflow review remains required",
+    "language": "en",
+    "max_scorer_tokens": 512,
+    "model_id": "FacebookAI/roberta-large",
+    "model_revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+    "num_layers": 17,
+    "overlength_policy": "reject before scoring; no silent truncation",
+    "package_version": "0.3.13",
+    "precision": "float32",
+    "ranking": "descending mean per-intent F1, then mean per-example F1, then condition name",
+    "rescale_with_baseline": false,
+    "text_normalization": "Preserve raw strings; use BERTScore 0.3.13 standard sentence encoding",
+    "use_fast_tokenizer": false,
+    "version": "harborlight-bertscore-v1"
+  },
+  "outputs_sha256": {
+    "by_group.csv": "7dedfe8506451610c94a5c18f4d51cdb5e34e972892b1f9334ad99b5f7f05f6d",
+    "by_intent.csv": "dc7b3ee32dd19105678016294d93eb5d7673acc8c0eb9b0713b55a91c79fc7a9",
+    "comparison.csv": "625ef3737c40100337f00985f069bd9a4dc6d151172fae4624e793ae86a0381b",
+    "comparison.json": "cbf11d67345e8556287673a93ab2b49ec7418e4ea40a4a42658f4be276d93d63",
+    "comparison.md": "e8ca2b68ef8e184dabc4f97497022b4c447c2cd730ffdd43304879d163ab6136",
+    "paired_differences.csv": "dd2a240181366aebe1794a19b1508fe4b9400d0124e4d3944f104a4ea433b028",
+    "qwen15b/generalist/scores.jsonl": "c05cbec1a064cce5c976b837a234274262f11d4a54de126c97d64b933be6d8e8",
+    "qwen15b/generalist/summary.json": "f45907011165ffa26208cb01b132ad6f16c2b0b27436d0c295e84354c15c32ee",
+    "qwen15b/guided_shots1/scores.jsonl": "265a6c01779a3fe3c9b83a47b1526ab81a48ecf3f2367ba087e9af9e4566e8e7",
+    "qwen15b/guided_shots1/summary.json": "ddaee06832ed165ddc8ebbcaf7620c24b9b5565692b33f94b358cebee4d1dbac",
+    "qwen15b/tfidf_specialists/scores.jsonl": "1cdf6c63ace26015975d8bb9cf71c79b9814939b61c6ea7dba1e86110b6e39ca",
+    "qwen15b/tfidf_specialists/summary.json": "128bfe7877565e5648ebb07d1fdc47eef3bacdf3e88baad49dc2dbbc402615e0"
+  },
+  "packages": {
+    "bert-score": "0.3.13",
+    "huggingface-hub": "0.30.2",
+    "matplotlib": "3.9.4",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "safetensors": "0.5.3",
+    "tokenizers": "0.21.1",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.51.3"
+  },
+  "peak_allocated_gpu_bytes": 1147242496,
+  "peak_reserved_gpu_bytes": 1189085184,
+  "predictions_sha256": {
+    "qwen15b/generalist": "365b73a0d8f18cb11796e419a3071839b7f7cd245c0dc5e001a817b38785519f",
+    "qwen15b/guided_shots1": "09d9b4a3700fd83ed6c60ea6f8fe862653a2004035b108bb985c38c5b282e648",
+    "qwen15b/tfidf_specialists": "9a9505a578298dccdcaf94a48d42c058114532b2ba400ca260a36601eab8e76e"
+  },
+  "scope": "held-out test",
+  "scorer_files_sha256": {
+    "config.json": "82ba49810e6441735e696033ac2512ee09da555507b2917ac3865b202d592cc3",
+    "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "model.safetensors": "047c85f0b96269cd62e6f732644f067004eebd95af5b5d35965ae2528f13bf38",
+    "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+    "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+    "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655"
+  },
+  "sessions": [
+    {
+      "status": "complete",
+      "wall_seconds": 16.74920238001505
+    }
+  ],
+  "status": "complete",
+  "test_accessed": true
+}
